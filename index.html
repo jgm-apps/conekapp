@@ -2020,6 +2020,40 @@ body.student .mqbtn button.on{color:#fff}
 @keyframes ckring{20%{transform:rotate(14deg)}40%{transform:rotate(-12deg)}60%{transform:rotate(8deg)}80%{transform:rotate(-4deg)}}
 @media (pointer:coarse){#ckBellW{opacity:.35;transform:none}}
 body.student #ckBellW,body.ckgame #ckBellW,body.wkon #ckBellW{display:none}
+/* class work: sticker button + tray */
+.wkvtools .ckstkb{width:auto!important;padding:0 12px!important;display:inline-flex!important;align-items:center;gap:6px;font:700 13px Inter,system-ui,sans-serif;white-space:nowrap;margin-left:auto}
+.wkvtools .ckstkb.on{background:#6008d7!important;color:#fff!important;border-color:#6008d7!important}
+.ckstks[hidden]{display:none!important}
+.ckstks{display:flex;flex-direction:column;gap:6px}
+/* students' team card: full for 2 s, then a small label at the bottom centre, behind the toolbars */
+#sGrp{transition:opacity .35s ease,transform .35s ease}
+#sGrp.ckmini{left:50%!important;right:auto!important;top:auto!important;bottom:12px!important;transform:translateX(-50%);z-index:8!important;max-width:calc(100% - 140px);padding:5px 14px!important;border-radius:999px!important;border-width:1.5px!important;display:flex;align-items:center;gap:10px;white-space:nowrap;overflow:hidden;opacity:.92;cursor:pointer;box-shadow:0 4px 12px rgba(37,12,88,.14)!important}
+#sGrp.ckmini>*{display:none!important}
+#sGrp.ckmini>b{display:inline-flex!important;align-items:center;gap:5px;font-size:12.5px!important;overflow:hidden;text-overflow:ellipsis}
+#sGrp.ckmini>b u{text-decoration:none;font-weight:600;opacity:.8}
+#sGrp.ckmini>.st{display:inline-flex!important;margin:0!important;padding:0 0 0 10px!important;border-top:0!important;border-left:1px solid var(--line,#e6e1f2);font-size:12.5px!important;gap:8px}
+/* Seating: full-screen seat plan */
+#ckSeatFSO{position:fixed;inset:0;z-index:2147483000;display:none;flex-direction:column;gap:14px;padding:18px 24px 24px;background:radial-gradient(120% 90% at 0% 0%,#f4eeff 0%,#fbf9ff 55%,#fff 100%);color:#1f1638;font-family:Inter,system-ui,sans-serif}
+#ckSeatFSO.open{display:flex}
+#ckSeatFSO .cksfh{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+#ckSeatFSO .cksft{display:flex;align-items:center;gap:12px}
+#ckSeatFSO .cksft img{width:40px;height:40px;border-radius:12px}
+#ckSeatFSO .cksft b{font:800 26px/1.1 Inter,system-ui,sans-serif;color:#250c58}
+#ckSeatFSO .cksft small{font:600 14px Inter,system-ui,sans-serif;color:#6b5d8f;margin-left:4px}
+#ckSeatFSO .cksfb{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#ckSeatFSO .cksfbtn{height:44px;padding:0 18px;border-radius:999px;border:1.5px solid #d9ccf5;background:#fff;color:#3b1c86;font:700 15px Inter,system-ui,sans-serif;display:inline-flex;align-items:center;gap:8px;cursor:pointer}
+#ckSeatFSO .cksfbtn:hover{border-color:#8b2cf5}
+#ckSeatFSO .cksfbtn.acc{background:linear-gradient(135deg,#8b2cf5,#6008d7);border-color:transparent;color:#fff;box-shadow:0 8px 20px -8px rgba(96,8,215,.6)}
+#ckSeatFSO .cksfbtn:disabled{opacity:.5;cursor:default}
+#ckSeatFSO .cksfx{width:44px;height:44px;border-radius:50%;border:0;background:rgba(37,12,88,.08);color:#250c58;display:grid;place-items:center;cursor:pointer;font-size:18px}
+#ckSeatFSO .cksfx:hover{background:rgba(37,12,88,.15)}
+#ckSeatFSO .cksffront{text-align:center;font:800 14px Inter,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#6b5d8f;border:2px dashed #cbbcf0;border-radius:14px;padding:10px;background:rgba(255,255,255,.6)}
+#ckSeatFSO .cksfg{flex:1;min-height:0;display:grid;gap:12px}
+#ckSeatFSO .cksfd{border-radius:16px;border:2px dashed #ddd2f3;display:grid;place-items:center;padding:6px;min-height:0;overflow:hidden;transition:transform .12s,background .12s}
+#ckSeatFSO .cksfd.has{border:0;background:#fff;box-shadow:0 2px 0 #e5dcf8,0 6px 16px -8px rgba(37,12,88,.25);border-top:5px solid #8b2cf5}
+#ckSeatFSO .cksfd span{font:800 var(--fs,22px)/1.15 Inter,system-ui,sans-serif;color:#250c58;text-align:center;overflow-wrap:anywhere}
+#ckSeatFSO .cksfd.seen{opacity:.45}
+#ckSeatFSO .cksfd.hi{background:#ffd54f;border-top-color:#f5a300;transform:scale(1.06);box-shadow:0 14px 30px -10px rgba(245,163,0,.7);z-index:1}
 
 .ic-award{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='9' r='6'/%3E%3Cpath d='M12 6.4l.9 1.8 2 .3-1.45 1.4.35 2L12 11l-1.8.9.35-2L9.1 8.5l2-.3z' stroke-width='1.4'/%3E%3Cpath d='M8.6 14L7 21l5-2.6 5 2.6-1.6-7'/%3E%3C/svg%3E")}
 .ic-link{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 14a4.5 4.5 0 006.4 0l3-3a4.5 4.5 0 00-6.4-6.4l-1.1 1.1'/%3E%3Cpath d='M14 10a4.5 4.5 0 00-6.4 0l-3 3a4.5 4.5 0 006.4 6.4l1.1-1.1'/%3E%3C/svg%3E")}
@@ -2034,6 +2068,7 @@ body.student #ckBellW,body.ckgame #ckBellW,body.wkon #ckBellW{display:none}
 .ic-cbballs{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='7' cy='15' r='3.5'/%3E%3Ccircle cx='16.5' cy='16' r='3'/%3E%3Ccircle cx='12.5' cy='7' r='3.5'/%3E%3C/svg%3E")}
 .ic-cbrocket{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14.5 4.5c2.2-1 4.4-1.3 5-1 .3.6 0 2.8-1 5L13 14l-3-3z'/%3E%3Cpath d='M10 11l-3.5-.5L4 13l3.5 1M13 14l.5 3.5L11 20l-1-3.5'/%3E%3Ccircle cx='15.5' cy='8.5' r='1.3'/%3E%3Cpath d='M6.5 17.5L4 20'/%3E%3C/svg%3E")}
 .ic-cbfire{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8'/%3E%3Ccircle cx='12' cy='12' r='1.5'/%3E%3C/svg%3E")}
+.ic-shuffle{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 7h3.5c2 0 3.2 1 4.3 2.7l2.4 4.6c1 1.7 2.3 2.7 4.3 2.7H21M17.5 13.5L21 17l-3.5 3.5M3 17h3.5c1.4 0 2.4-.5 3.2-1.3M13.8 8.3c.8-.8 1.8-1.3 3.2-1.3H21M17.5 3.5L21 7l-3.5 3.5'/%3E%3C/svg%3E")}
 .ic-broom{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18.6 2.7a1.6 1.6 0 012.3 2.3l-5 5-2.3-2.3zM11.9 7.6l4.5 4.5-1.7 1.7-4.5-4.5zM10.2 9.3l4.5 4.5c-.7 2.9-2.6 5.4-5.4 7.1L3 14.6c1.7-2.8 4.3-4.6 7.2-5.3zM6.8 17.3l2.2-2.2M9.6 19.6l1.6-1.6M2.8 9.4a.8.8 0 101.6 0a.8.8 0 10-1.6 0zM5.8 6.4a.8.8 0 101.6 0a.8.8 0 10-1.6 0z'/%3E%3C/svg%3E")}
 .ic-cbballoon{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3c3.3 0 5.5 2.6 5.5 5.8 0 3.6-2.8 6.7-5.5 6.7s-5.5-3.1-5.5-6.7C6.5 5.6 8.7 3 12 3z'/%3E%3Cpath d='M11 15.5h2l-1 1.5zM12 17c-.8 1.4.8 2.4 0 4'/%3E%3C/svg%3E")}
 </style>
@@ -4875,7 +4910,7 @@ async function netTest(){const O=$('#netRes');if(!O)return;const rows=[];const p
 document.addEventListener('click',e=>{if(e.target.id==='netTest')netTest()});
 document.addEventListener('change',e=>{if(e.target.closest&&e.target.closest('#netBox'))netSave()});
 /* ---------- version + problem report ---------- */
-const APPVER='Conek 2026.12.10 · build 124';
+const APPVER='Conek 2026.12.10 · build 125';
 function problemReport(){const where=window.claude&&window.claude.use&&!window.OFFLINE?'inside Claude':location.protocol==='file:'?'offline file':'web version';
  return[APPVER+' — problem report',new Date().toString(),'Opened: '+where+' · '+location.origin,'Browser: '+navigator.userAgent,'Screen: '+innerWidth+'×'+innerHeight+' @'+devicePixelRatio,'Online: '+navigator.onLine,
   'Live class: '+(LIVE.on?'on, '+LIVE.st.size+' students'+(LIVE.relay&&LIVE.relay.ok?', relay ready':''):'off'),'Slides: '+S.sheets.length+' · current '+(S.cur+1),'Recent errors:',...(window.__errs.length?window.__errs:['(none)'])].join('\n')}
@@ -5262,6 +5297,36 @@ function ckDualAsk(){const b=$('#bDual'),r=b.getBoundingClientRect(),anchor=r.wi
  W.addEventListener('click',e=>{e.stopPropagation();try{openBell(false)}catch(x){$('#bBell').click()}});
  let raf=0;addEventListener('pointermove',e=>{if(e.pointerType==='touch'||raf)return;raf=requestAnimationFrame(()=>{raf=0;const r=W.getBoundingClientRect();if(!r.width)return;const d=Math.hypot(e.clientX-(r.left+r.width/2),e.clientY-(r.top+r.height/2));W.classList.toggle('near',d<150)})},{passive:true});
  document.addEventListener('pointerleave',()=>W.classList.remove('near'));W.addEventListener('focus',()=>W.classList.add('near'));W.addEventListener('blur',()=>W.classList.remove('near'))}
+/* Class work: sticker trays only when asked for */
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-ckstk]');if(!b)return;e.stopPropagation();WK.stkOpen=!WK.stkOpen;const T=(b.closest('.wkvc')||document).querySelector('.ckstks');if(T)T.hidden=!WK.stkOpen;b.classList.toggle('on',WK.stkOpen);b.setAttribute('aria-expanded',WK.stkOpen?'true':'false');if(!WK.stkOpen&&WK.tool==='stk'){WK.tool='pen'}try{wkViewFit()}catch(x){}},true);
+/* team card -> small label after 2 s */
+var CKGM={sig:'',t:0};
+function ckGrpPeek(ms){const E=$('#sGrp');if(!E)return;E.classList.remove('ckmini');clearTimeout(CKGM.t);CKGM.t=setTimeout(()=>{const X=$('#sGrp');if(X&&!X.matches(':focus-within'))X.classList.add('ckmini');else if(X)ckGrpPeek(1500)},ms||2000)}
+(function(){const base=stuGrpUI;stuGrpUI=function(){base.apply(this,arguments);const E=$('#sGrp');if(!E){CKGM.sig='';return}const g=SG.g||{},st=SG.stg||{};
+ const sig=JSON.stringify([g.n,g.m,g.tag,g.ro&&g.ro.a,g.stn,g.ex,st.i,st.n,st.call]);if(sig!==CKGM.sig){CKGM.sig=sig;ckGrpPeek(2000)}}})();
+document.addEventListener('pointerdown',e=>{const E=e.target.closest&&e.target.closest('#sGrp');if(!E)return;if(E.classList.contains('ckmini')){e.preventDefault();e.stopPropagation();ckGrpPeek(4000)}else ckGrpPeek(3000)},true);
+/* Seating: full-screen seat plan */
+var CKSF={on:false,hi:null,busy:false,seen:new Set(),m:null};
+function ckSeatFSHTML(){const z=seatData(),M=CKSF.m||z.m,n=Object.keys(z.m).length;let g='';
+ for(let r=0;r<z.r;r++)for(let c=0;c<z.c;c++){const k=r+','+c,nm=M[k];g+=`<div class="cksfd${nm?' has':''}${CKSF.hi===k?' hi':''}${nm&&CKSF.seen.has(nm)&&CKSF.hi!==k?' seen':''}">${nm?`<span>${esc(nm)}</span>`:''}</div>`}
+ return`<div class="cksfh"><div class="cksft"><img src="${typeof LOGO!=='undefined'?LOGO:''}" alt="" onerror="this.remove()"><b>Seating plan</b><small>${esc(clsKey?clsKey():'')} · ${n} student${n===1?'':'s'}</small></div>
+ <div class="cksfb"><button type="button" class="cksfbtn acc" data-sf="pick" title="Pick a random student"${CKSF.busy?' disabled':''}><i class=ic-target></i> Pick a student</button><button type="button" class="cksfbtn" data-sf="shuffle" title="Give everyone a new random seat"${CKSF.busy?' disabled':''}><i class=ic-shuffle></i> Shuffle seats</button>${CKSF.seen.size?`<button type="button" class="cksfbtn" data-sf="reset" title="Let everyone be picked again"><i class=ic-refresh></i> Reset picks</button>`:''}<button type="button" class="cksfx" data-sf="close" title="Close full screen" aria-label="Close full screen"><i class=ic-x></i></button></div></div>
+ <div class="cksffront">Front of the class · board</div><div class="cksfg" style="grid-template-columns:repeat(${z.c},1fr);grid-template-rows:repeat(${z.r},1fr);--fs:${Math.max(14,Math.min(34,Math.round(260/Math.max(z.c,z.r*1.2))))}px">${g}</div>`}
+function ckSeatFSDraw(){const O=$('#ckSeatFSO');if(O)O.innerHTML=ckSeatFSHTML()}
+function ckSeatFSOpen(){let O=$('#ckSeatFSO');if(!O){O=document.createElement('div');O.id='ckSeatFSO';O.setAttribute('role','dialog');O.setAttribute('aria-label','Seating plan');document.body.appendChild(O)}CKSF.on=true;CKSF.hi=null;CKSF.m=null;ckSeatFSDraw();O.classList.add('open');try{O.requestFullscreen&&!document.fullscreenElement&&O.requestFullscreen().catch(()=>{})}catch(e){}}
+function ckSeatFSClose(){const O=$('#ckSeatFSO');CKSF.on=false;CKSF.busy=false;if(O)O.classList.remove('open');try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}try{renderClass()}catch(e){}}
+function ckSeatPick(){const z=seatData();let ks=Object.keys(z.m);if(!ks.length){toast('Seat some students first');return}let pool=ks.filter(k=>!CKSF.seen.has(z.m[k]));if(!pool.length){CKSF.seen.clear();pool=ks}
+ const end=pool[Math.floor(Math.random()*pool.length)];let n=0;CKSF.busy=true;const tick=()=>{if(!CKSF.on)return;CKSF.hi=n<16?ks[Math.floor(Math.random()*ks.length)]:end;ckSeatFSDraw();try{sfx('tick')}catch(e){}
+  if(n++<16)setTimeout(tick,60+n*16);else{CKSF.busy=false;CKSF.seen.add(z.m[end]);ckSeatFSDraw();try{sfx('win')}catch(e){}toast('🎯 '+z.m[end])}};tick()}
+function ckSeatShuffle(){const z=seatData(),st=[...(S.students||[])];if(!st.length){toast('Add students to the class list first');return}
+ const cells=[];for(let r=0;r<z.r;r++)for(let c=0;c<z.c;c++)cells.push(r+','+c);const mix=()=>{const a=[...st].sort(()=>Math.random()-.5),m={};a.slice(0,cells.length).forEach((nm,i)=>m[cells[i]]=nm);return m};
+ CKSF.busy=true;CKSF.hi=null;let n=0;const tick=()=>{if(!CKSF.on)return;CKSF.m=mix();ckSeatFSDraw();try{sfx('tick')}catch(e){}
+  if(n++<10)setTimeout(tick,70+n*10);else{z.m=CKSF.m;CKSF.m=null;CKSF.busy=false;CKSF.seen.clear();commit();ckSeatFSDraw();try{sfx('win')}catch(e){}if(st.length>cells.length)toast(`${st.length-cells.length} students need more desks`);else toast('New seats for everyone')}};tick()}
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('#ckSeatFS,#ckSeatFSO [data-sf]');if(!t)return;e.stopPropagation();e.preventDefault();
+ if(t.id==='ckSeatFS'){if(!Object.keys(seatData().m).length&&!(S.students||[]).length){toast('Add students to the class list first');return}ckSeatFSOpen();return}
+ const a=t.dataset.sf;if(a==='close')ckSeatFSClose();else if(a==='pick'&&!CKSF.busy)ckSeatPick();else if(a==='shuffle'&&!CKSF.busy)ckSeatShuffle();else if(a==='reset'){CKSF.seen.clear();CKSF.hi=null;ckSeatFSDraw()}},true);
+document.addEventListener('keydown',e=>{if(!CKSF.on)return;if(e.key==='Escape'){e.stopPropagation();ckSeatFSClose()}},true);
+document.addEventListener('fullscreenchange',()=>{if(CKSF.on&&!document.fullscreenElement&&$('#ckSeatFSO.open')&&CKSF.fsWas)ckSeatFSClose();CKSF.fsWas=!!document.fullscreenElement});
 /* QR code for the live panel, made once per class code */
 document.addEventListener('click',e=>{if(e.target.closest('#jQRsw')){try{store.set('iconek-qrplain',ckQRplain()?'0':'1')}catch(x){}const b=document.getElementById('jQRsw');if(b)b.textContent=ckQRplain()?'Conek QR code':'Plain QR code';try{$('#jQR').innerHTML=ckQRhtml(liveLink());renderLive()}catch(x){}return}if(e.target.closest('[data-ckjclose]')){const o=document.getElementById('ovJoin');if(o)o.classList.remove('open')}});
 var CKQR={code:'',svg:'',plain:null};function ckQR(){if(CKQR.code===LIVE.code&&CKQR.svg&&CKQR.plain===ckQRplain())return CKQR.svg;CKQR.plain=ckQRplain();const code=LIVE.code;setTimeout(async()=>{try{await loadScript(QRJS);CKQR={code,svg:ckQRhtml(liveLink())};const E=document.getElementById('lvQR');if(E&&LIVE.code===code)E.innerHTML=CKQR.svg}catch(e){}},0);return ''}
@@ -5724,7 +5789,7 @@ function seatHTML(){const z=seatData(),st=S.students||[],placed=new Set(Object.v
  return`<div class="seatbar"><label>Rows <input class="inp" type="number" id="seatR" min="1" max="10" value="${z.r}"></label><label>Desks per row <input class="inp" type="number" id="seatC" min="1" max="12" value="${z.c}"></label></div>
  <div class="seatfront">Front of the class · board</div><div class="seatgrid" style="grid-template-columns:repeat(${z.c},1fr)">${g}</div>
  <div class="lab">Not seated yet ${free.length?`(${free.length}) — click a name, then click a desk`:''}</div><div class="chips seatfree">${free.map(n=>`<button type="button" data-sname="${esc(n)}" class="${SEAT.name===n?'on':''}" draggable="true">${esc(n)}</button>`).join('')||'<small>Everyone has a seat.</small>'}</div>
- <div class="row"><button class="btn acc" id="seatPick" style="flex:1"><i class=ic-target></i> Pick a random student</button></div><div class="row"><button class="btn ghostb" id="seatFill">Fill randomly</button><button class="btn ghostb" id="seatClear">Empty all desks</button><button class="btn ghostb" id="seatPrint">Print</button></div>`}
+ <div class="row"><button class="btn acc" id="seatPick" style="flex:1"><i class=ic-target></i> Pick a random student</button></div><div class="row"><button class="btn ghostb" id="seatFill">Fill randomly</button><button class="btn ghostb" id="seatClear">Empty all desks</button><button class="btn ghostb" id="seatPrint">Print</button></div><div class="row"><button class="btn acc" id="ckSeatFS" style="flex:1"><i class=ic-full></i> Show full screen</button></div>`}
 var SEAT={sel:null,name:null,hi:null};
 function seatClick(t){const z=seatData();
  if(t.dataset.sname!=null){SEAT.name=SEAT.name===t.dataset.sname?null:t.dataset.sname;SEAT.sel=null;renderClass();return true}
@@ -6615,10 +6680,10 @@ function wkView(sid,i){WK.vw={sid,i};let O=$('#ovWk');if(!O){O=document.createEl
 function wkViewDraw(){const O=$('#ovWk'),v=WK.vw;if(!O||!v)return;const x=LIVE.st.get(v.sid),s1=S.sheets[v.i];if(!x||!s1){O.classList.remove('open');WK.vw=null;return}const st=wkStudents(),si=st.findIndex(y=>y.sid===v.sid);
  O.innerHTML=`<div class="mcard wkvc"><div class="wkvh"><button type="button" class="pb" data-wv="ps" title="Previous student" aria-label="Previous student"${si<=0?' disabled':''}><i class=ic-back></i></button>${avHTML(x.av,x.name)}<div><b>${esc(x.name)}</b><small>Slide ${v.i+1} of ${S.sheets.length}${s1.title?' · '+esc(s1.title):''}</small></div><button type="button" class="pb" data-wv="ns" title="Next student" aria-label="Next student"${si<0||si>=st.length-1?' disabled':''}><i class=ic-play></i></button>
  <span class="wkvs"><button type="button" class="cbtn" data-wv="pv"${v.i<=0?' disabled':''}>‹ Slide</button><button type="button" class="cbtn" data-wv="nv"${v.i>=S.sheets.length-1?' disabled':''}>Slide ›</button></span><button type="button" class="pb" data-wv="x" aria-label="Close"><i class=ic-xc></i></button></div>
- <div class="wkvb"><div class="wkvl"><div class="wkvtools">${['#d93025','#188038','#1a73e8','#7b1fa2'].map(c=>`<button type="button" class="wcol${WK.tool==='pen'&&WK.col===c?' on':''}" data-wcol="${c}" style="--c:${c}" aria-label="Pen colour"></button>`).join('')}<button type="button" class="wtl${WK.tool==='text'?' on':''}" data-wtool="text" title="Type a comment, then click where it goes">T</button><button type="button" class="wtl${WK.tool==='erase'?' on':''}" data-wtool="erase" title="Erase your feedback">${ic('eraser')}</button><button type="button" class="wtl" data-wv="undo" title="Undo my last feedback">${ic('undo')}</button>
+ <div class="wkvb"><div class="wkvl"><div class="wkvtools">${['#d93025','#188038','#1a73e8','#7b1fa2'].map(c=>`<button type="button" class="wcol${WK.tool==='pen'&&WK.col===c?' on':''}" data-wcol="${c}" style="--c:${c}" aria-label="Pen colour"></button>`).join('')}<button type="button" class="wtl${WK.tool==='text'?' on':''}" data-wtool="text" title="Type a comment, then click where it goes">T</button><button type="button" class="wtl${WK.tool==='erase'?' on':''}" data-wtool="erase" title="Erase your feedback">${ic('eraser')}</button><button type="button" class="wtl" data-wv="undo" title="Undo my last feedback">${ic('undo')}</button><button type="button" class="wtl ckstkb${WK.stkOpen?' on':''}" data-ckstk="1" title="Show or hide the stickers" aria-expanded="${WK.stkOpen?'true':'false'}"><i class=ic-award></i> Stickers</button>
   ${WK.tool==='text'?`<input id="wkTxt" class="inp" placeholder="Type a comment, then click on the slide" maxlength="160" value="${esc(WK.txt||'')}">`:''}</div>
   <div class="wkvstage" id="wkStage"><div class="wkvin" id="wkIn"></div><svg id="wkOv" viewBox="0 0 1600 ${BH}" preserveAspectRatio="none"></svg></div>
-  ${[['p','Great work'],['e','Trying hard'],['s','Science'],['m','Maths']].map(([g,l])=>`<div class="wkstk wkbadges"><span class="wkbl">${l}</span>${STK.filter(z=>z.g===g&&!z.old).map(z=>`<button type="button" class="bdg${WK.tool==='stk'&&WK.stk==='stk:'+z.k?' on':''}" data-wstk="stk:${z.k}" title="${esc(z.t)} — click it, then click the slide">${stkImg(z.k,40)}</button>`).join('')}</div>`).join('')}<div class="wkstk">${WKSTK.map(s=>`<button type="button" class="${WK.tool==='stk'&&WK.stk===s?'on':''}" data-wstk="${s}" title="Sticker — click it, then click the slide">${s}</button>`).join('')}${WKWORD.map(([w,c])=>`<button type="button" class="ww${WK.tool==='stk'&&WK.stk===w?' on':''}" data-wstk="${esc(w)}" style="--c:${c}">${esc(w)}</button>`).join('')}</div></div>
+  <div class="ckstks"${WK.stkOpen?'':' hidden'}>${[['p','Great work'],['e','Trying hard'],['s','Science'],['m','Maths']].map(([g,l])=>`<div class="wkstk wkbadges"><span class="wkbl">${l}</span>${STK.filter(z=>z.g===g&&!z.old).map(z=>`<button type="button" class="bdg${WK.tool==='stk'&&WK.stk==='stk:'+z.k?' on':''}" data-wstk="stk:${z.k}" title="${esc(z.t)} — click it, then click the slide">${stkImg(z.k,40)}</button>`).join('')}</div>`).join('')}<div class="wkstk">${WKSTK.map(s=>`<button type="button" class="${WK.tool==='stk'&&WK.stk===s?'on':''}" data-wstk="${s}" title="Sticker — click it, then click the slide">${s}</button>`).join('')}${WKWORD.map(([w,c])=>`<button type="button" class="ww${WK.tool==='stk'&&WK.stk===w?' on':''}" data-wstk="${esc(w)}" style="--c:${c}">${esc(w)}</button>`).join('')}</div></div></div>
   <div class="wkvr" id="wkSide"></div></div></div>`;
  wkViewFit();wkViewSide()}
 function wkViewFit(){const v=WK.vw;if(!v)return;const s1=S.sheets[v.i],I=$('#wkIn'),G=$('#wkStage');if(!I||!G||!s1)return;I.innerHTML=wkThumb(v.sid,s1);const k=G.clientWidth/1600;const b=I.querySelector('.boin');if(b)b.style.transform=`scale(${k})`;G.style.height=Math.round(BH*k)+'px'}
