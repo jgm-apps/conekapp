@@ -5,7 +5,7 @@ Files in this folder
   index.html             the app (everything is inside this one file)
   sw.js                  lets the app open offline after the first visit
   manifest.webmanifest   lets Chrome/Edge install it as an app
-  icon-192.png, icon-512.png, icon-maskable-512.png, apple-touch-icon.png   app icons
+  icon-192.png, icon-512.png, icon-maskable-512.png, apple-touch-icon.png, conek.ico   app icons
 
 Put it online for free with GitHub Pages
   1. Sign in at https://github.com.
@@ -32,6 +32,7 @@ Put it online for free with GitHub Pages
   - Settings > Pages must say "Deploy from a branch", main, / (root).
 
 Install it on your laptop
+  Windows: run "Install Conek.bat" (from Conek-for-Windows.zip) for a Desktop and Start-menu icon.
   Open your address in Chrome or Edge and click the Install icon in the address bar
   (or menu > "Install Conek"). After the first visit it also opens offline.
   Live class, screen sharing and the maths editor need the internet.
