@@ -4910,7 +4910,7 @@ async function netTest(){const O=$('#netRes');if(!O)return;const rows=[];const p
 document.addEventListener('click',e=>{if(e.target.id==='netTest')netTest()});
 document.addEventListener('change',e=>{if(e.target.closest&&e.target.closest('#netBox'))netSave()});
 /* ---------- version + problem report ---------- */
-const APPVER='Conek 2026.12.10 · build 125';
+const APPVER='Conek 2026.12.10 · build 126';
 function problemReport(){const where=window.claude&&window.claude.use&&!window.OFFLINE?'inside Claude':location.protocol==='file:'?'offline file':'web version';
  return[APPVER+' — problem report',new Date().toString(),'Opened: '+where+' · '+location.origin,'Browser: '+navigator.userAgent,'Screen: '+innerWidth+'×'+innerHeight+' @'+devicePixelRatio,'Online: '+navigator.onLine,
   'Live class: '+(LIVE.on?'on, '+LIVE.st.size+' students'+(LIVE.relay&&LIVE.relay.ok?', relay ready':''):'off'),'Slides: '+S.sheets.length+' · current '+(S.cur+1),'Recent errors:',...(window.__errs.length?window.__errs:['(none)'])].join('\n')}
