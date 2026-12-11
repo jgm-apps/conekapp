@@ -2314,6 +2314,19 @@ body.present #ckPark{left:16px}
 #ckVMW img{width:100%;max-height:260px;object-fit:contain;border-radius:10px;cursor:zoom-in;background:#faf8ff}
 #ckVMW p{margin:0;font:600 14px Inter,system-ui,sans-serif;color:#250c58}
 #cpop{max-height:calc(100vh - 16px);overflow:auto}
+/* voice recorder panel (teacher) */
+#ckVRec{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:2147482400;width:min(440px,calc(100% - 24px));background:#fff;border-radius:18px;box-shadow:0 20px 50px -14px rgba(37,12,88,.55),0 0 0 1.5px #e6ddf8;font-family:Inter,system-ui,sans-serif;overflow:hidden;animation:ckpop .3s ease}
+#ckVRec .vrh{display:flex;align-items:center;gap:7px;padding:10px 12px;background:#f6f1ff;font:700 13.5px Inter,system-ui,sans-serif;color:#250c58}
+#ckVRec .vrh button{margin-left:auto;width:28px;height:28px;border-radius:50%;border:0;background:#fff;color:#3b1c86;display:grid;place-items:center;cursor:pointer}
+#ckVRec .vrb{display:flex;align-items:center;gap:10px;padding:12px}
+#ckVRec .vrb.col{flex-direction:column;align-items:stretch}
+#ckVRec .vrb .row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#ckVRec .vrdot{width:12px;height:12px;border-radius:50%;background:#e0473a;animation:ckblink 1s infinite}
+#ckVRec .vrt{font:800 18px Inter,system-ui,sans-serif;color:#250c58;min-width:44px}
+#ckVRec .vrs{flex:1;color:#6b5d8f;font-size:13px}
+#ckVRec .vre{margin:0;color:#8a1c12;font:600 13.5px/1.4 Inter,system-ui,sans-serif}
+#ckVRec audio{width:100%}
+#ckVRec .vrfile{font:600 12.5px Inter,system-ui,sans-serif;color:#6008d7;text-decoration:underline;cursor:pointer}
 
 .ic-award{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='9' r='6'/%3E%3Cpath d='M12 6.4l.9 1.8 2 .3-1.45 1.4.35 2L12 11l-1.8.9.35-2L9.1 8.5l2-.3z' stroke-width='1.4'/%3E%3Cpath d='M8.6 14L7 21l5-2.6 5 2.6-1.6-7'/%3E%3C/svg%3E")}
 .ic-link{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 14a4.5 4.5 0 006.4 0l3-3a4.5 4.5 0 00-6.4-6.4l-1.1 1.1'/%3E%3Cpath d='M14 10a4.5 4.5 0 00-6.4 0l-3 3a4.5 4.5 0 006.4 6.4l1.1-1.1'/%3E%3C/svg%3E")}
@@ -5171,7 +5184,7 @@ async function netTest(){const O=$('#netRes');if(!O)return;const rows=[];const p
 document.addEventListener('click',e=>{if(e.target.id==='netTest')netTest()});
 document.addEventListener('change',e=>{if(e.target.closest&&e.target.closest('#netBox'))netSave()});
 /* ---------- version + problem report ---------- */
-const APPVER='Conek 2026.12.11 · build 135';
+const APPVER='Conek 2026.12.11 · build 136';
 function problemReport(){const where=window.claude&&window.claude.use&&!window.OFFLINE?'inside Claude':location.protocol==='file:'?'offline file':'web version';
  return[APPVER+' — problem report',new Date().toString(),'Opened: '+where+' · '+location.origin,'Browser: '+navigator.userAgent,'Screen: '+innerWidth+'×'+innerHeight+' @'+devicePixelRatio,'Online: '+navigator.onLine,
   'Live class: '+(LIVE.on?'on, '+LIVE.st.size+' students'+(LIVE.relay&&LIVE.relay.ok?', relay ready':''):'off'),'Slides: '+S.sheets.length+' · current '+(S.cur+1),'Recent errors:',...(window.__errs.length?window.__errs:['(none)'])].join('\n')}
@@ -5981,16 +5994,45 @@ function ckVMRow(P,T){new MutationObserver(()=>ckPopFit(P)).observe(P,{childList
  const Pv=D.querySelector('.ckvmp'),send=(m,what)=>{const L=ckVMTargets(T);if(!L.length){toast('No one is connected to receive it');return}for(const x of L)sendTo(x,{...m,g:T.label});toast(`${what} sent to ${T.who} (${L.length})`);try{sfx('msg')}catch(e){}P.remove()};
  const stopRec=()=>{try{CKVR.rec&&CKVR.rec.state!=='inactive'&&CKVR.rec.stop()}catch(e){}clearInterval(CKVR.timer)};
  D.addEventListener('click',async e=>{const b=e.target.closest('[data-vm]');if(!b||b.tagName==='INPUT')return;const a=b.dataset.vm;
-  if(a==='rec'){if(!navigator.mediaDevices||!window.MediaRecorder){toast('Recording isn’t available in this browser');return}let st;try{st=await navigator.mediaDevices.getUserMedia({audio:true})}catch(x){toast('Microphone blocked — allow it in the browser settings');return}
-   CKVR.chunks=[];const mt=['audio/webm;codecs=opus','audio/webm','audio/mp4','audio/ogg'].find(t=>MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(t))||'';const R=new MediaRecorder(st,mt?{mimeType:mt,audioBitsPerSecond:24000}:{audioBitsPerSecond:24000});CKVR.rec=R;
-   R.ondataavailable=ev=>{if(ev.data&&ev.data.size)CKVR.chunks.push(ev.data)};R.onstop=()=>{st.getTracks().forEach(t=>t.stop());const blob=new Blob(CKVR.chunks,{type:R.mimeType||'audio/webm'});if(blob.size<800){Pv.hidden=true;toast('Too short — try again');return}const fr=new FileReader();fr.onload=()=>{CKVR.url=fr.result;Pv.hidden=false;Pv.innerHTML=`<audio controls src="${CKVR.url}"></audio><div class="row"><button type="button" class="cbtn" data-vm="drop">Discard</button><button type="button" class="cbtn acc" data-vm="sendv" style="flex:1"><i class=ic-mic></i> Send voice message</button></div>`};fr.readAsDataURL(blob)};
-   R.start(250);CKVR.t0=Date.now();Pv.hidden=false;Pv.innerHTML=`<div class="ckvrec"><i></i><b>0:00</b><span>Recording… (up to 1 minute)</span><button type="button" class="cbtn acc" data-vm="stop">Stop</button></div>`;
-   CKVR.timer=setInterval(()=>{const s=Math.floor((Date.now()-CKVR.t0)/1000),B=Pv.querySelector('.ckvrec b');if(B)B.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');if(s>=60)stopRec()},250);return}
+  if(a==='rec'){P.remove();ckVRecOpen(T);return}
   if(a==='stop'){stopRec();return}if(a==='drop'){CKVR.url=null;CKVR.pic=null;Pv.hidden=true;Pv.innerHTML='';return}
   if(a==='sendv'&&CKVR.url){if(CKVR.url.length>1400000){toast('That recording is too long');return}send({t:'vmsg',kind:'voice',src:CKVR.url},'Voice message');CKVR.url=null;return}
   if(a==='sendp'&&CKVR.pic){const cap=(Pv.querySelector('input.ckvmc')||{}).value||'';send({t:'vmsg',kind:'pic',src:CKVR.pic,text:cap.trim().slice(0,160)},'Picture');CKVR.pic=null}});
  D.addEventListener('change',async e=>{if(e.target.dataset.vm!=='pic')return;const f=e.target.files&&e.target.files[0];if(!f)return;const u=await imgShrink(f,1280,.75);if(!u||u.length>1200000){toast('That picture is too big');return}CKVR.pic=u;Pv.hidden=false;Pv.innerHTML=`<img src="${u}" alt="Picture to send"><input class="inp ckvmc" maxlength="160" placeholder="Add a caption (optional)"><div class="row"><button type="button" class="cbtn" data-vm="drop">Discard</button><button type="button" class="cbtn acc" data-vm="sendp" style="flex:1"><i class=ic-image></i> Send picture</button></div>`});
  new MutationObserver((m,o)=>{if(!P.isConnected){stopRec();o.disconnect()}}).observe(document.body,{childList:true})}
+/* the voice recorder: its own panel, so a permission prompt or a click elsewhere can't break it */
+var CKVP={st:null,rec:null,chunks:[],t0:0,timer:null,url:null,T:null};
+function ckMicErr(e){const n=e&&e.name||'';if(!window.isSecureContext)return'Recording needs a secure page. Use your GitHub web version (https://…) or the installed Conek app.';
+ if(window.self!==window.top&&n==='NotAllowedError')return'This page is inside another page that doesn’t allow the microphone. Open Conek in its own tab, then try again.';
+ if(n==='NotAllowedError'||n==='SecurityError')return'The microphone is blocked for this page. Click the lock or camera icon in the address bar, set Microphone to Allow, then press Try again.';
+ if(n==='NotFoundError'||n==='OverconstrainedError')return'No microphone was found. Plug one in (or turn it on in your computer’s sound settings), then press Try again.';
+ if(n==='NotReadableError'||n==='AbortError')return'Another app is using the microphone (Zoom, Teams, Meet…). Close it or mute it there, then press Try again.';
+ return'The microphone couldn’t start'+(n?' ('+n+')':'')+'. Press Try again, or attach a recording instead.'}
+function ckVRecOpen(T){CKVP.T=T;let R=$('#ckVRec');if(!R){R=document.createElement('div');R.id='ckVRec';R.setAttribute('role','dialog');R.setAttribute('aria-label','Voice message');document.body.appendChild(R);
+  R.addEventListener('click',ckVRecClick);R.addEventListener('change',ckVRecFile)}
+ ckVRecDraw('ready');ckVRecStart()}
+function ckVRecDraw(state,msg){const R=$('#ckVRec');if(!R)return;const T=CKVP.T||{};const head=`<div class="vrh"><i class=ic-mic></i> Voice message to <b>${esc(T.who||'')}</b><button type="button" data-vr="x" aria-label="Close" title="Close"><i class=ic-x></i></button></div>`;
+ const file=`<label class="vrfile">or attach a recording<input type="file" accept="audio/*" data-vr="file" hidden></label>`;
+ if(state==='ready')R.innerHTML=head+`<div class="vrb"><span class="vrs">Starting the microphone…</span></div>`;
+ if(state==='rec')R.innerHTML=head+`<div class="vrb"><span class="vrdot"></span><b class="vrt">0:00</b><span class="vrs">Recording — up to 1 minute</span><button type="button" class="btn acc sm" data-vr="stop">Stop</button></div>`;
+ if(state==='err')R.innerHTML=head+`<div class="vrb col"><p class="vre">${esc(msg||'')}</p><div class="row"><button type="button" class="btn acc sm" data-vr="again">Try again</button>${file}</div></div>`;
+ if(state==='done')R.innerHTML=head+`<div class="vrb col"><audio controls src="${CKVP.url}"></audio><div class="row"><button type="button" class="btn ghostb sm" data-vr="again">Record again</button><span style="flex:1"></span><button type="button" class="btn acc sm" data-vr="send"><i class=ic-mic></i> Send</button></div></div>`}
+async function ckVRecStart(){ckVRecStop(true);if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){ckVRecDraw('err',window.isSecureContext?'This browser can’t record here. Attach a recording instead, or use Chrome or Edge.':ckMicErr({}));return}
+ let st;try{st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}})}catch(e1){try{st=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){ckVRecDraw('err',ckMicErr(e));return}}
+ if(!$('#ckVRec')){st.getTracks().forEach(t=>t.stop());return}CKVP.st=st;
+ if(!window.MediaRecorder){st.getTracks().forEach(t=>t.stop());ckVRecDraw('err','This browser can’t record audio. Attach a recording instead, or use Chrome or Edge.');return}
+ const types=['audio/webm;codecs=opus','audio/webm','audio/mp4','audio/ogg;codecs=opus','audio/ogg'],mt=types.find(t=>{try{return MediaRecorder.isTypeSupported(t)}catch(e){return false}})||'';
+ let R;try{R=new MediaRecorder(st,mt?{mimeType:mt,audioBitsPerSecond:32000}:{})}catch(e){try{R=new MediaRecorder(st)}catch(e2){st.getTracks().forEach(t=>t.stop());ckVRecDraw('err','Recording couldn’t start in this browser. Attach a recording instead.');return}}
+ CKVP.rec=R;CKVP.chunks=[];R.ondataavailable=ev=>{if(ev.data&&ev.data.size)CKVP.chunks.push(ev.data)};
+ R.onstop=()=>{try{CKVP.st&&CKVP.st.getTracks().forEach(t=>t.stop())}catch(e){}CKVP.st=null;if(CKVP.cancel){CKVP.cancel=false;return}const blob=new Blob(CKVP.chunks,{type:R.mimeType||mt||'audio/webm'});if(blob.size<600){ckVRecDraw('err','Nothing was recorded — check the microphone isn’t muted, then try again.');return}
+  const fr=new FileReader();fr.onload=()=>{CKVP.url=fr.result;ckVRecDraw('done')};fr.readAsDataURL(blob)};
+ try{R.start(250)}catch(e){try{R.start()}catch(e2){ckVRecDraw('err','Recording couldn’t start ('+(e2.name||'error')+'). Attach a recording instead.');return}}
+ CKVP.t0=Date.now();ckVRecDraw('rec');clearInterval(CKVP.timer);CKVP.timer=setInterval(()=>{const s=Math.floor((Date.now()-CKVP.t0)/1000),B=$('#ckVRec .vrt');if(B)B.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');if(s>=60)ckVRecStop()},250)}
+function ckVRecStop(cancel){clearInterval(CKVP.timer);if(cancel)CKVP.cancel=!!(CKVP.rec&&CKVP.rec.state!=='inactive');try{CKVP.rec&&CKVP.rec.state!=='inactive'&&CKVP.rec.stop()}catch(e){}if(cancel){try{CKVP.st&&CKVP.st.getTracks().forEach(t=>t.stop())}catch(e){}}}
+function ckVRecSend(src){const T=CKVP.T;if(!T)return;if(src.length>1500000){toast('That recording is too long — keep it under a minute');return}const L=ckVMTargets(T);if(!L.length){toast('No one is connected to receive it');return}for(const x of L)sendTo(x,{t:'vmsg',kind:'voice',src,g:T.label});toast(`Voice message sent to ${T.who} (${L.length})`);try{sfx('msg')}catch(e){}const R=$('#ckVRec');R&&R.remove();CKVP.url=null}
+function ckVRecClick(e){const b=e.target.closest('[data-vr]');if(!b||b.tagName==='INPUT')return;const a=b.dataset.vr;
+ if(a==='x'){ckVRecStop(true);$('#ckVRec')&&$('#ckVRec').remove();return}if(a==='stop'){ckVRecStop();return}if(a==='again'){CKVP.url=null;ckVRecDraw('ready');ckVRecStart();return}if(a==='send'&&CKVP.url)ckVRecSend(CKVP.url)}
+function ckVRecFile(e){if(e.target.dataset.vr!=='file')return;const f=e.target.files&&e.target.files[0];if(!f)return;if(!/^audio\//.test(f.type)){toast('Choose an audio file');return}if(f.size>1100000){toast('That file is too big — keep it under a minute');return}const fr=new FileReader();fr.onload=()=>{CKVP.url=fr.result;ckVRecDraw('done')};fr.readAsDataURL(f)}
 /* student */
 function ckVMIn(d){if(typeof d.src!=='string'||!/^data:(audio|image)\//.test(d.src))return;let W=$('#ckVMW');if(!W){W=document.createElement('div');W.id='ckVMW';document.body.appendChild(W)}
  const C=document.createElement('div');C.className='ckvmc';const g=d.g==='everyone'?'to everyone':d.g==='your group'?'to your group':'just for you';
