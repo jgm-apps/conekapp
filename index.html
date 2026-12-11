@@ -2274,6 +2274,46 @@ body.present #ckQWho{top:12px}
 #ckSQV .sqt{-webkit-user-select:none;user-select:none}
 #ckPark{left:124px}
 body.present #ckPark{left:16px}
+.ckyts{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:5;height:40px;padding:0 16px;border:0;border-radius:999px;background:#6008d7;color:#fff;font:800 14px Inter,system-ui,sans-serif;display:inline-flex;align-items:center;gap:7px;box-shadow:0 8px 20px -6px rgba(0,0,0,.5);cursor:pointer;animation:ckpop .4s ease}
+/* Students' questions: received tiles blink while the timer runs */
+#ckSQV .sqt.wait{animation:ckpop .4s ease,ckqblink 1.2s ease-in-out .4s infinite}
+#ckSQV .sqg.hurry .sqt.wait{animation:ckqblinkr .5s ease-in-out infinite}
+@keyframes ckqblink{0%,100%{opacity:1;box-shadow:0 10px 24px -12px rgba(96,8,215,.7),0 0 0 0 rgba(139,44,245,0)}50%{opacity:.55;box-shadow:0 10px 24px -12px rgba(96,8,215,.7),0 0 0 8px rgba(139,44,245,.28)}}
+@keyframes ckqblinkr{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(224,71,58,0)}50%{opacity:.5;box-shadow:0 0 0 9px rgba(224,71,58,.4)}}
+@media (prefers-reduced-motion:reduce){#ckSQV .sqt.wait,#ckSQV .sqg.hurry .sqt.wait{animation:none}}
+/* student tools */
+.ckstn{margin:6px 0 0;font-size:12px;color:#6b5d8f}
+.ckshp{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.ckshp button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 4px;border-radius:12px;border:1.5px solid #e6ddf8;background:#fff;color:#3b1c86;cursor:pointer}
+.ckshp button small{font:600 11px Inter,system-ui,sans-serif}
+.ckshp button.on{border-color:#6008d7;background:#f3ecff}
+#ckStT .ckstc{max-width:760px;width:calc(100% - 24px)}
+#ckStT .ckstg{display:grid;gap:4px;overflow:auto;max-height:60vh}
+#ckStT .ckstg input{min-width:0;height:40px;border:1.5px solid #ddd2f3;border-radius:8px;padding:0 8px;font:600 15px Inter,system-ui,sans-serif;color:#250c58}
+#ckStT .ckstg input.hd{background:#f3ecff;font-weight:800}
+/* Teacher's Pal: scan cards */
+#ckPalScan{margin-left:auto;height:34px;padding:0 12px;border-radius:999px;border:0;background:#ffb400;color:#2a1600;font:800 13px Inter,system-ui,sans-serif;display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+#ckPalBack{position:fixed;left:10px;bottom:84px;z-index:50;height:38px;padding:0 14px;border-radius:999px;border:0;background:#6008d7;color:#fff;font:800 13px Inter,system-ui,sans-serif;display:inline-flex;align-items:center;gap:6px;box-shadow:0 8px 20px -6px rgba(0,0,0,.45);cursor:pointer}
+#ckTorch{height:32px;padding:0 12px;border-radius:999px;border:0;background:rgba(255,255,255,.14);color:#fff;font:700 12.5px Inter,system-ui,sans-serif;display:inline-flex;align-items:center;gap:5px;cursor:pointer}
+#ckTorch.on{background:#ffb400;color:#2a1600}
+/* voice + picture messages: teacher */
+.ckvm{margin-top:8px;display:flex;flex-direction:column;gap:6px}
+.ckvmb{display:flex;gap:6px}.ckvmb .cbtn{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer}
+.ckvmp{display:flex;flex-direction:column;gap:6px;background:#faf8ff;border:1px solid #ece6fa;border-radius:12px;padding:8px}
+.ckvmp audio{width:100%}.ckvmp img{max-width:100%;max-height:180px;border-radius:10px;align-self:center}
+.ckvrec{display:flex;align-items:center;gap:8px;font:600 13px Inter,system-ui,sans-serif;color:#250c58}
+.ckvrec i{width:10px;height:10px;border-radius:50%;background:#e0473a;animation:ckblink 1s infinite}
+.ckvrec span{flex:1;color:#6b5d8f;font-size:12px}
+/* voice + picture messages: student */
+#ckVMW{position:fixed;right:12px;top:64px;z-index:2147481200;display:flex;flex-direction:column;gap:8px;width:min(340px,calc(100% - 24px))}
+#ckVMW .ckvmc{background:#fff;border-radius:16px;box-shadow:0 14px 34px -12px rgba(37,12,88,.5),0 0 0 1.5px #e6ddf8;padding:10px;display:flex;flex-direction:column;gap:8px;animation:ckpop .4s ease;font-family:Inter,system-ui,sans-serif}
+#ckVMW .ckvmh{display:flex;align-items:center;gap:6px;font:800 13.5px Inter,system-ui,sans-serif;color:#6008d7;flex-wrap:wrap}
+#ckVMW .ckvmh small{font-weight:600;color:#6b5d8f}
+#ckVMW .ckvmh button{margin-left:auto;width:28px;height:28px;border-radius:50%;border:0;background:#f3ecff;color:#3b1c86;display:grid;place-items:center;cursor:pointer}
+#ckVMW audio{width:100%}
+#ckVMW img{width:100%;max-height:260px;object-fit:contain;border-radius:10px;cursor:zoom-in;background:#faf8ff}
+#ckVMW p{margin:0;font:600 14px Inter,system-ui,sans-serif;color:#250c58}
+#cpop{max-height:calc(100vh - 16px);overflow:auto}
 
 .ic-award{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='9' r='6'/%3E%3Cpath d='M12 6.4l.9 1.8 2 .3-1.45 1.4.35 2L12 11l-1.8.9.35-2L9.1 8.5l2-.3z' stroke-width='1.4'/%3E%3Cpath d='M8.6 14L7 21l5-2.6 5 2.6-1.6-7'/%3E%3C/svg%3E")}
 .ic-link{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 14a4.5 4.5 0 006.4 0l3-3a4.5 4.5 0 00-6.4-6.4l-1.1 1.1'/%3E%3Cpath d='M14 10a4.5 4.5 0 00-6.4 0l-3 3a4.5 4.5 0 006.4 6.4l1.1-1.1'/%3E%3C/svg%3E")}
@@ -2288,6 +2328,7 @@ body.present #ckPark{left:16px}
 .ic-cbballs{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='7' cy='15' r='3.5'/%3E%3Ccircle cx='16.5' cy='16' r='3'/%3E%3Ccircle cx='12.5' cy='7' r='3.5'/%3E%3C/svg%3E")}
 .ic-cbrocket{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14.5 4.5c2.2-1 4.4-1.3 5-1 .3.6 0 2.8-1 5L13 14l-3-3z'/%3E%3Cpath d='M10 11l-3.5-.5L4 13l3.5 1M13 14l.5 3.5L11 20l-1-3.5'/%3E%3Ccircle cx='15.5' cy='8.5' r='1.3'/%3E%3Cpath d='M6.5 17.5L4 20'/%3E%3C/svg%3E")}
 .ic-cbfire{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8'/%3E%3Ccircle cx='12' cy='12' r='1.5'/%3E%3C/svg%3E")}
+.ic-mic{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='9' y='3' width='6' height='11' rx='3'/%3E%3Cpath d='M5 11a7 7 0 0014 0M12 18v3M8.5 21h7'/%3E%3C/svg%3E")}
 .ic-shuffle{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 7h3.5c2 0 3.2 1 4.3 2.7l2.4 4.6c1 1.7 2.3 2.7 4.3 2.7H21M17.5 13.5L21 17l-3.5 3.5M3 17h3.5c1.4 0 2.4-.5 3.2-1.3M13.8 8.3c.8-.8 1.8-1.3 3.2-1.3H21M17.5 3.5L21 7l-3.5 3.5'/%3E%3C/svg%3E")}
 .ic-broom{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18.6 2.7a1.6 1.6 0 012.3 2.3l-5 5-2.3-2.3zM11.9 7.6l4.5 4.5-1.7 1.7-4.5-4.5zM10.2 9.3l4.5 4.5c-.7 2.9-2.6 5.4-5.4 7.1L3 14.6c1.7-2.8 4.3-4.6 7.2-5.3zM6.8 17.3l2.2-2.2M9.6 19.6l1.6-1.6M2.8 9.4a.8.8 0 101.6 0a.8.8 0 10-1.6 0zM5.8 6.4a.8.8 0 101.6 0a.8.8 0 10-1.6 0z'/%3E%3C/svg%3E")}
 .ic-cbballoon{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3c3.3 0 5.5 2.6 5.5 5.8 0 3.6-2.8 6.7-5.5 6.7s-5.5-3.1-5.5-6.7C6.5 5.6 8.7 3 12 3z'/%3E%3Cpath d='M11 15.5h2l-1 1.5zM12 17c-.8 1.4.8 2.4 0 4'/%3E%3C/svg%3E")}
@@ -4489,11 +4530,11 @@ async function scCamera(){const B=$('#scStart');B.disabled=true;B.textContent='S
  catch(e){B.disabled=false;B.textContent='Start camera';scMsg(e&&e.name==='NotAllowedError'?'Camera blocked — allow the camera for this page in the browser settings, then tap Start camera.':'The camera couldn’t start ('+(e&&e.name||'error')+').');return}
  B.hidden=true;SC.run=true;requestAnimationFrame(scLoop)}
 /* far + wide scanning: highest camera resolution, finds small (far-away) cards, lens picker for ultra-wide, zoom */
-function scTune(det){det.detect=function(image){CV.grayscale(image,this.grey);SC.alt=!SC.alt;CV.adaptiveThreshold(this.grey,this.thres,SC.alt?2:1,SC.alt?7:5);this.contours=CV.findContours(this.thres,this.binary);this.candidates=this.findCandidates(this.contours,image.width*0.006,0.05,8);this.candidates=this.clockwiseCorners(this.candidates);this.candidates=this.notTooNear(this.candidates,6);return this.findMarkers(this.grey,this.candidates,49)}}
+function scTune(det){det.detect=function(image){return ckScDetect(this,image)}}
 async function scOpenCam(devId){if(SC.vid&&SC.vid.srcObject)SC.vid.srcObject.getTracks().forEach(t=>t.stop());
  const v0={width:{ideal:3840},height:{ideal:2160},frameRate:{ideal:24}};let st;try{st=await navigator.mediaDevices.getUserMedia({audio:false,video:devId?{...v0,deviceId:{exact:devId}}:{...v0,facingMode:{ideal:'environment'}}})}catch(e){if(devId){store.set('ictb-sccam','');return scOpenCam(null)}throw e}
  const v=$('#scVid');v.srcObject=st;v.muted=true;v.setAttribute('playsinline','');await v.play();SC.vid=v;SC.cap=3840;const tr=st.getVideoTracks()[0];SC.track=tr;
- try{await tr.applyConstraints({advanced:[{focusMode:'continuous'}]})}catch(e){}
+ try{await tr.applyConstraints({advanced:[{focusMode:'continuous'}]})}catch(e){}try{await tr.applyConstraints({advanced:[{exposureMode:'continuous'},{whiteBalanceMode:'continuous'}]})}catch(e){}try{ckScTorch(tr)}catch(e){}
  let caps={};try{caps=tr.getCapabilities?tr.getCapabilities():{}}catch(e){}const Z=$('#scZoom');if(caps.zoom&&caps.zoom.max>caps.zoom.min){Z.hidden=false;Z.min=caps.zoom.min;Z.max=caps.zoom.max;Z.step=caps.zoom.step||0.1;Z.value=(tr.getSettings().zoom||caps.zoom.min)}else Z.hidden=true;
  try{const cams=(await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==='videoinput');const C=$('#scCam');const cur=tr.getSettings().deviceId;
   C.innerHTML=cams.map((d,i)=>`<option value="${esc(d.deviceId)}"${d.deviceId===cur?' selected':''}>${esc(d.label||('Camera '+(i+1)))}${/ultra|wide|0\.5/i.test(d.label||'')?' — widest view':''}</option>`).join('');C.hidden=cams.length<2}catch(e){}
@@ -5130,7 +5171,7 @@ async function netTest(){const O=$('#netRes');if(!O)return;const rows=[];const p
 document.addEventListener('click',e=>{if(e.target.id==='netTest')netTest()});
 document.addEventListener('change',e=>{if(e.target.closest&&e.target.closest('#netBox'))netSave()});
 /* ---------- version + problem report ---------- */
-const APPVER='Conek 2026.12.11 · build 129';
+const APPVER='Conek 2026.12.11 · build 135';
 function problemReport(){const where=window.claude&&window.claude.use&&!window.OFFLINE?'inside Claude':location.protocol==='file:'?'offline file':'web version';
  return[APPVER+' — problem report',new Date().toString(),'Opened: '+where+' · '+location.origin,'Browser: '+navigator.userAgent,'Screen: '+innerWidth+'×'+innerHeight+' @'+devicePixelRatio,'Online: '+navigator.onLine,
   'Live class: '+(LIVE.on?'on, '+LIVE.st.size+' students'+(LIVE.relay&&LIVE.relay.ok?', relay ready':''):'off'),'Slides: '+S.sheets.length+' · current '+(S.cur+1),'Recent errors:',...(window.__errs.length?window.__errs:['(none)'])].join('\n')}
@@ -5779,14 +5820,15 @@ function ckSQTile(q,it,i){const nm=q.anon?'':it.name;if(!it.rv)return`<button ty
  return`<div class="sqt up" data-sqid="${it.id}" draggable="false"><div class="sqtx">${esc(it.text)}</div><div class="sqf">${nm?`<span class="sqn">${esc(nm)}</span>`:'<span class="sqn">Anonymous</span>'}${it.pts?`<span class="sqp"><i class=ic-star></i> ${it.pts}</span>`:''}${it.stk?'<span class="sqp"><i class=ic-award></i></span>':''}<span style="flex:1"></span>
  <button type="button" data-sqa="pt" title="+1 point"><i class=ic-star></i></button><button type="button" data-sqa="stk" title="Give a sticker"><i class=ic-award></i></button><button type="button" data-sqa="park" title="Save for later — or drag the tile to Saved questions"><i class=ic-pin></i></button><button type="button" data-sqa="del" title="Remove this question"><i class=ic-trash></i></button></div></div>`}
 function ckSQRender(){let V=$('#ckSQV');const s1=ckSQ();if(!s1||document.body.classList.contains('student')){V&&V.remove();clearInterval(CKSQV.t);CKSQV.t=null;return}
- if(!V){V=document.createElement('div');V.id='ckSQV';($('#stage')||document.body).appendChild(V)}const q=s1.sq,L=ckSQLeft(q),n=q.items.length,shown=q.items.filter(x=>x.rv).length;
+ if(!V){V=document.createElement('div');V.id='ckSQV';($('#stage')||document.body).appendChild(V)}const q=s1.sq,L=ckSQLeft(q),n=q.items.length,shown=q.items.filter(x=>x.rv).length;V.dataset.n=String(n);
  V.innerHTML=`<div class="sqh"><div class="sqhl"><small><i class=ic-chat></i> Students’ questions</small><h2>${esc(q.prompt)}</h2></div><div class="sqhr">
   ${q.open?`<span class="sqlive"><i></i> Collecting${L!=null?` · <b>${L>=60?Math.floor(L/60)+':'+String(L%60).padStart(2,'0'):L+' s'}</b>`:''} · ${n} question${n===1?'':'s'}</span><button type="button" class="btn ghostb sm" data-sqh="more">+1 min</button><button type="button" class="btn acc sm" data-sqh="stop">Stop now</button>`
   :`<span class="ckrts">${CKSQT.map(([v,l])=>`<button type="button" data-sqh="t${v}" class="${q.sec===v?'on':''}">${l}</button>`).join('')}</span><button type="button" class="btn acc sm" data-sqh="go"><i class=ic-play></i> ${n?'Collect more':'Collect questions'}</button>`}
   ${n&&!q.open?`<button type="button" class="btn ghostb sm" data-sqh="${shown<n?'all':'hide'}"><i class=ic-eye></i> ${shown<n?'Show all':'Hide all'}</button><label class="sqnm"><input type="checkbox" data-sqh="anon"${q.anon?'':' checked'}> Names</label>`:''}</div></div>
- <div class="sqg">${q.open?(n?q.items.map((it,i)=>`<div class="sqt down wait"><span class="n">${i+1}</span><small>Received</small></div>`).join(''):'<p class="sqe">Waiting for questions… they appear here when time is up.</p>')
+ <div class="sqg${q.open&&L!=null&&L<=10?' hurry':''}">${q.open?(n?q.items.map((it,i)=>`<div class="sqt down wait"><span class="n">${i+1}</span><small>Received</small></div>`).join(''):'<p class="sqe">Waiting for questions… they appear here when time is up.</p>')
   :n?q.items.map((it,i)=>ckSQTile(q,it,i)).join(''):`<p class="sqe">${LIVE.on?'Press <b>Collect questions</b> — every student gets a box to send the questions they have.':'Start a live class, then press <b>Collect questions</b>.'}</p>`}</div>`;
- if(q.open&&!CKSQV.t)CKSQV.t=setInterval(()=>{const s2=ckSQ();if(!s2||!s2.sq.open){clearInterval(CKSQV.t);CKSQV.t=null;return}if(s2.sq.end&&Date.now()>=s2.sq.end){ckSQClose(s2)}else ckSQRender()},1000)}
+ if(q.open&&!CKSQV.t)CKSQV.t=setInterval(()=>{const s2=ckSQ();if(!s2||!s2.sq.open){clearInterval(CKSQV.t);CKSQV.t=null;return}if(s2.sq.end&&Date.now()>=s2.sq.end){ckSQClose(s2)}else ckSQTick(s2)},1000)}
+function ckSQTick(s1){const V=$('#ckSQV'),q=s1.sq;if(!V||V.dataset.n!==String(q.items.length)||!V.querySelector('.sqlive'))return ckSQRender();const L=ckSQLeft(q),B=V.querySelector('.sqlive b');if(B&&L!=null)B.textContent=L>=60?Math.floor(L/60)+':'+String(L%60).padStart(2,'0'):L+' s';V.querySelector('.sqg').classList.toggle('hurry',L!=null&&L<=10)}
 function ckSQOpenMsg(q){return{t:'sqopen',id:q.id,prompt:q.prompt,left:q.end?Math.max(1,Math.round((q.end-Date.now())/1000)):0}}
 function ckSQStart(s1){if(!LIVE.on){toast('Start a live class first — students send their questions from their devices');return}const q=s1.sq;q.open=true;q.end=q.sec?Date.now()+q.sec*1000:0;commit();bcast(ckSQOpenMsg(q));try{sfx('up')}catch(e){}ckSQRender()}
 function ckSQClose(s1){const q=s1.sq;q.open=false;q.end=0;commit();try{bcast({t:'sqclose',id:q.id})}catch(e){}clearInterval(CKSQV.t);CKSQV.t=null;try{sfx('win')}catch(e){}toast(q.items.length?`${q.items.length} question${q.items.length>1?'s':''} — click a tile to show it, or Show all`:'No questions were sent');ckSQRender()}
@@ -5830,6 +5872,133 @@ function ckSQStu(d){let M=$('#ckSQS');if(d.t==='sqclose'){clearInterval(CKSQS.t)
  clearInterval(CKSQS.t);const tick=()=>{const T=M.querySelector('.sqst');if(!T)return;if(!CKSQS.end){T.textContent='';return}const l=Math.max(0,Math.ceil((CKSQS.end-Date.now())/1000));T.textContent=' · '+(l>=60?Math.floor(l/60)+':'+String(l%60).padStart(2,'0'):l+' s')};tick();CKSQS.t=setInterval(tick,1000);
  try{navigator.vibrate&&navigator.vibrate([120,60,120])}catch(e){}try{sfx('msg')}catch(e){}setTimeout(()=>{const ta=M.querySelector('textarea');ta&&ta.focus()},200)}
 (function(){const base=stuPQ;stuPQ=function(d){if(d&&(d.t==='sqopen'||d.t==='sqclose'||d.t==='sqgot')){ckSQStu(d);return true}return base.apply(this,arguments)}})();
+/* YouTube in step with the teacher */
+var CKYT={st:new Map(),pend:{},beat:null};
+function ckYTFrames(){const B=$('#board');if(!B)return[];const L=[...B.querySelectorAll('iframe')].filter(f=>/youtube(-nocookie)?\.com\/embed\//.test(f.src||f.dataset.src||''));const seen={};return L.map(f=>{const m=(f.src||'').match(/embed\/([^?&#/]+)/),vid=m?m[1]:'v';seen[vid]=(seen[vid]||0)+1;return{f,key:vid+'#'+seen[vid]}})}
+function ckYTPrep(){for(const{f}of ckYTFrames()){const s=f.src||'';if(s&&!/enablejsapi=1/.test(s)){f.src=s+(s.includes('?')?'&':'?')+'enablejsapi=1&origin='+encodeURIComponent(location.origin);f._ckL=0}if(!f._ckH){f._ckH=1;f.addEventListener('load',()=>{f._ckL=0;ckYTListen(f)})}ckYTListen(f)}}
+function ckYTPost(f,o){try{f.contentWindow&&f.contentWindow.postMessage(JSON.stringify(o),'*')}catch(e){}}
+function ckYTListen(f){if(f._ckL>8||f._ckOk)return;f._ckL=(f._ckL||0)+1;ckYTPost(f,{event:'listening',id:'ck',channel:'widget'});setTimeout(()=>{if(!f._ckOk&&f.isConnected)ckYTListen(f)},700)}
+function ckYTCmd(f,func,args){ckYTPost(f,{event:'command',func,args:args||[]})}
+function ckYTKey(src){const L=ckYTFrames();const x=L.find(z=>z.f.contentWindow===src);return x?x:null}
+addEventListener('message',e=>{if(!/^https:\/\/www\.youtube(-nocookie)?\.com$/.test(e.origin))return;let d;try{d=typeof e.data==='string'?JSON.parse(e.data):e.data}catch(x){return}if(!d||!d.event)return;const X=ckYTKey(e.source);if(!X)return;X.f._ckOk=1;
+ const st=CKYT.st.get(X.f)||{s:-1,t:0,at:Date.now()};let s=st.s,t=st.t;if(d.event==='onStateChange')s=+d.info;if(d.event==='infoDelivery'&&d.info){if(d.info.playerState!=null)s=+d.info.playerState;if(d.info.currentTime!=null)t=+d.info.currentTime}
+ const exp=st.s===1?st.t+(Date.now()-st.at)/1000:st.t,jump=Math.abs(t-exp)>2.5;CKYT.st.set(X.f,{s,t,at:Date.now(),muted:st.muted});
+ if(document.body.classList.contains('student')){if(s===1&&X.f._ckWant==='pause')ckYTCmd(X.f,'pauseVideo');return}
+ try{if(!LIVE.on)return}catch(x){return}
+ if((s!==st.s&&(s===1||s===2||s===0))||(s===1&&jump)){bcast({t:'ytsync',sh:sh().id,k:X.key,st:s===1?'play':'pause',at:t,ts:Date.now()})}});
+/* while a video plays, the teacher repeats where it is every few seconds (late joiners and drift) */
+setInterval(()=>{try{if(!LIVE.on||document.body.classList.contains('student'))return;for(const{f,key}of ckYTFrames()){const st=CKYT.st.get(f);if(st&&st.s===1){const t=st.t+(Date.now()-st.at)/1000;bcast({t:'ytsync',sh:sh().id,k:key,st:'play',at:t,ts:Date.now(),beat:1})}}}catch(e){}},5000);
+(function(){const base=webLayer;webLayer=function(){const r=base.apply(this,arguments);try{ckYTPrep();ckYTApplyPend()}catch(e){}return r}})();
+(function(){const base=renderAll;renderAll=function(){const r=base.apply(this,arguments);setTimeout(()=>{try{ckYTPrep();ckYTApplyPend()}catch(e){}},600);return r}})();
+/* student */
+function ckYTApply(d){if(sh().id!==d.sh){CKYT.pend[d.sh+'|'+d.k]=d;return}const X=ckYTFrames().find(z=>z.key===d.k);if(!X||!X.f._ckOk){CKYT.pend[d.sh+'|'+d.k]=d;setTimeout(ckYTApplyPend,800);return}
+ const f=X.f,st=CKYT.st.get(f)||{s:-1,t:0,at:Date.now()},now=d.st==='play'?d.at+(Date.now()-d.ts)/1000:d.at,mine=st.s===1?st.t+(Date.now()-st.at)/1000:st.t;
+ if(d.st==='play'){f._ckWant='play';if(Math.abs(mine-now)>1.5)ckYTCmd(f,'seekTo',[now,true]);if(st.s!==1){ckYTCmd(f,'playVideo');setTimeout(()=>{const s2=CKYT.st.get(f);if(f._ckWant==='play'&&(!s2||s2.s!==1&&s2.s!==3)){ckYTCmd(f,'mute');ckYTCmd(f,'playVideo');ckYTSound(f)}},1800)}}
+ else{f._ckWant='pause';ckYTCmd(f,'pauseVideo');if(Math.abs(mine-now)>1)ckYTCmd(f,'seekTo',[now,true])}}
+function ckYTApplyPend(){if(!document.body.classList.contains('student'))return;for(const k in CKYT.pend){const d=CKYT.pend[k];if(d.sh!==sh().id)continue;if(Date.now()-d.ts>3600000){delete CKYT.pend[k];continue}const X=ckYTFrames().find(z=>z.key===d.k);if(X&&X.f._ckOk){delete CKYT.pend[k];ckYTApply(d)}else{ckYTPrep()}}}
+setInterval(()=>{try{if(Object.keys(CKYT.pend).length)ckYTApplyPend()}catch(e){}},1000);
+function ckYTSound(f){const box=f.closest('.webx')||f.parentElement;if(!box||box.querySelector('.ckyts'))return;const b=document.createElement('button');b.type='button';b.className='ckyts';b.innerHTML='<i class=ic-speaker></i> Tap for sound';b.onclick=e=>{e.stopPropagation();ckYTCmd(f,'unMute');ckYTCmd(f,'setVolume',[100]);b.remove()};box.appendChild(b)}
+(function(){const base=stuPQ;stuPQ=function(d){if(d&&d.t==='ytsync'){try{ckYTApply(d)}catch(e){}return true}return base.apply(this,arguments)}})();
+/* ===== student tools the teacher can switch on ===== */
+var CKST={v:Object.assign({shapes:false,table:false,graph:false},store.get('conek-stools')||{})},CKSTD=null;
+function ckStSend(x){const m={t:'stools',v:CKST.v};if(x)sendTo(x,m);else try{bcast(m)}catch(e){}}
+function ckStHTML(){const V=CKST.v,row=(k,b,sm)=>`<label class="fcl"><span><b>${b}</b><small>${sm}</small></span><span class="tgl"><input type="checkbox" data-ckst="${k}"${V[k]?' checked':''}><span></span></span></label>`;
+ return`<div class="lab">Student tools</div><div class="fcbox">${row('shapes','Shapes and lines','Line, arrow, rectangle, ellipse, triangle, star')}${row('table','Tables','Students add a table and type in it')}${row('graph','Graph paper','A grid with axes to draw graphs on')}<p class="ckstn">Students see these in their drawing toolbar when they draw on a slide.</p></div>`}
+(function(){const base=renderLive;renderLive=function(){const r=base.apply(this,arguments);try{const B=$('#lvBody');const f=B&&B.querySelector('#fcAlert');if(f&&!B.querySelector('[data-ckst]')){const box=f.closest('.fcbox');box&&box.insertAdjacentHTML('afterend',ckStHTML())}}catch(e){}return r}})();
+document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.ckst;if(!k)return;CKST.v[k]=e.target.checked;store.set('conek-stools',CKST.v);ckStSend();toast((e.target.checked?'Students can now use ':'Turned off for students: ')+({shapes:'shapes and lines',table:'tables',graph:'graph paper'})[k])},true);
+(function(){const base=onStu;onStu=function(c,d){const r=base.apply(this,arguments);try{if(d&&d.t==='hello'){const sid=String(d.sid||'');setTimeout(()=>{const x=LIVE.st.get(sid);if(x&&x.status==='in'&&(CKST.v.shapes||CKST.v.table||CKST.v.graph))ckStSend(x)},900)}}catch(e){}return r}})();
+/* objects students may now send */
+(function(){const base=cleanObj0;cleanObj0=function(o){if(!o||typeof o!=='object')return base.apply(this,arguments);const id=String(o.id||'').replace(/[^a-z0-9]/gi,'').slice(0,20),n=(v,a,b2)=>{v=+v;return isFinite(v)?Math.max(a,Math.min(b2,v)):null},col=v=>/^#[0-9a-f]{3,8}$/i.test(v)?v:'#1f2a44';
+ if(!id)return base.apply(this,arguments);
+ if(o.type==='line'||o.type==='arrow'){if(!Array.isArray(o.pts)||o.pts.length!==4)return null;const p=o.pts.map(v=>n(v,-20000,20000));if(p.includes(null))return null;return{id,type:o.type,pts:p,color:col(o.color),sw:n(o.sw,1,40)||4}}
+ if(['rect','ellipse','tri','star'].includes(o.type)){const x=n(o.x,-5000,20000),y=n(o.y,-5000,20000),w=n(o.w,2,4000),h=n(o.h,2,4000);if([x,y,w,h].includes(null))return null;const r={id,type:o.type,x,y,w,h,color:col(o.color),sw:n(o.sw,1,40)||4};if(o.fill&&/^#[0-9a-f]{3,8}$/i.test(o.fill))r.fill=o.fill;return r}
+ if(o.type==='table'){const rows=n(o.rows,1,12),cols=n(o.cols,1,10),x=n(o.x,-5000,20000),y=n(o.y,-5000,20000),w=n(o.w,60,3000),h=n(o.h,40,3000);if([rows,cols,x,y,w,h].includes(null))return null;const cells=[];for(let r2=0;r2<rows;r2++){cells.push([]);for(let c2=0;c2<cols;c2++)cells[r2].push(String(((o.cells||[])[r2]||[])[c2]??'').slice(0,200))}
+  return{id,type:'table',x,y,w,h,rows,cols,cells,hdr:o.hdr!==false,fs:n(o.fs,10,48)||22,bg:{},tc:{}}}
+ if(o.type==='paper'){const x=n(o.x,-5000,20000),y=n(o.y,-5000,20000),w=n(o.w,100,3000),h=n(o.h,100,3000);if([x,y,w,h].includes(null))return null;return{id,type:'paper',x,y,w,h,pat:'grid',sc:n(o.sc,16,100)||40,axes:o.axes==='xy'?'xy':'none',org:['c','bl','br','tr','tl'].includes(o.org)?o.org:'c',ang:30,step:n(o.step,.1,1000)||1,cal:true,num:o.num!==false,lab:o.lab!==false,edge:false,fill:'#ffffff'}}
+ return base.apply(this,arguments)}})();
+/* student side: toolbar buttons */
+STU.stools={};
+(function(){const base=stuPQ;stuPQ=function(d){if(d&&d.t==='stools'){STU.stools=Object.assign({},d.v||{});if(!STU.stools.shapes&&STU.tool==='shape')STU.tool='pen';try{stuTools()}catch(e){}return true}return base.apply(this,arguments)}})();
+var CKSHP=[['line','Line','<path d="M4 20L20 4"/>'],['arrow','Arrow','<path d="M4 20L20 4M11 4h9v9"/>'],['rect','Rectangle','<rect x="4" y="6" width="16" height="12" rx="1"/>'],['ellipse','Ellipse','<ellipse cx="12" cy="12" rx="9" ry="7"/>'],['tri','Triangle','<path d="M12 4l9 16H3z"/>'],['star','Star','<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>']];
+function ckSvgI(p){return`<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`}
+(function(){const base=stuTools;stuTools=function(){const r=base.apply(this,arguments);try{const T=$('#stuTools'),V=STU.stools||{};if(!T||T.hidden)return r;const at=T.querySelector('[data-st="size"]');if(!at)return r;let h='';
+ if(V.shapes){const cur=CKSHP.find(z=>z[0]===(STU.shape||'rect'))||CKSHP[2];h+=`<button class="stb${STU.tool==='shape'?' on':''}" data-st="shp" title="Shapes and lines — ${cur[1].toLowerCase()} (tap again to choose another)">${ckSvgI(cur[2])}</button>`}
+ if(V.table)h+=`<button class="stb" data-st="tbl" title="Add a table">${ckSvgI('<rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 10h18M3 15h18M9 5v14M15 5v14"/>')}</button>`;
+ if(V.graph)h+=`<button class="stb" data-st="grf" title="Add graph paper">${ckSvgI('<path d="M4 4v16h16"/><path d="M4 14c4 0 5-7 9-7 3 0 4 3 7 3" />')}</button>`;
+ const o=typeof stuSelObj==='function'?stuSelObj():null;if(o&&o.type==='table'&&STU.tool==='select')h+=`<button class="stb on" data-st="tbled" title="Type in the table">${ckSvgI('<path d="M4 20h4L19 9l-4-4L4 16z"/>')}</button>`;
+ if(h)at.insertAdjacentHTML('beforebegin',h)}catch(e){}return r}})();
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#stuTools [data-st="shp"],#stuTools [data-st="tbl"],#stuTools [data-st="grf"],#stuTools [data-st="tbled"]');if(!b)return;e.stopPropagation();e.preventDefault();const a=b.dataset.st;
+ if(a==='shp'){if(STU.tool!=='shape'){STU.tool='shape';STU.shape=STU.shape||'rect';if(STU.sel){STU.sel=null;try{stuSelDraw()}catch(x){}}stuTools()}const P=coPop(b,`<h4>Shapes and lines</h4><div class="ckshp">${CKSHP.map(([k,l,p])=>`<button type="button" data-shp="${k}" class="${(STU.shape||'rect')===k?'on':''}" title="${l}">${ckSvgI(p)}<small>${l}</small></button>`).join('')}</div><label class="row" style="font-size:13px;margin-top:8px"><input type="checkbox" id="ckShpF"${STU.shpFill?' checked':''}> Filled</label><p style="margin:6px 0 0;opacity:.7;font-size:12.5px">Drag on the slide to draw it.</p>`);
+  P.addEventListener('click',ev=>{const s=ev.target.closest('[data-shp]');if(s){STU.shape=s.dataset.shp;STU.tool='shape';P.remove();stuTools()}});P.addEventListener('change',ev=>{if(ev.target.id==='ckShpF')STU.shpFill=ev.target.checked});return}
+ if(a==='tbl'){const P=coPop(b,`<h4>Add a table</h4><div class="row" style="gap:10px;align-items:center"><label>Rows <input type="number" id="ckTR" min="1" max="12" value="3" style="width:60px"></label><label>Columns <input type="number" id="ckTC" min="1" max="10" value="3" style="width:60px"></label></div><label class="row" style="font-size:13px;margin-top:6px"><input type="checkbox" id="ckTH" checked> First row is a heading</label><div class="row"><button type="button" class="cbtn acc" id="ckTGo" style="flex:1">Add the table</button></div>`);
+  P.querySelector('#ckTGo').onclick=()=>{const rows=Math.max(1,Math.min(12,+P.querySelector('#ckTR').value||3)),cols=Math.max(1,Math.min(10,+P.querySelector('#ckTC').value||3)),w=Math.min(1200,cols*150),h=rows*52,c=stuCenter(w,h);const o={id:uid(),type:'table',x:c.x,y:c.y,w,h,rows,cols,hdr:P.querySelector('#ckTH').checked,fs:22,cells:Array.from({length:rows},()=>Array(cols).fill('')),bg:{},tc:{}};P.remove();stuAdd(o);ckStuTable(o)};return}
+ if(a==='grf'){const P=coPop(b,`<h4>Add graph paper</h4><div class="ckshp"><button type="button" data-gq="c">${ckSvgI('<path d="M12 3v18M3 12h18"/>')}<small>All four quadrants</small></button><button type="button" data-gq="bl">${ckSvgI('<path d="M5 3v16h16"/>')}<small>First quadrant</small></button></div>`);
+  P.addEventListener('click',ev=>{const q=ev.target.closest('[data-gq]');if(!q)return;const w=720,h=500,c=stuCenter(w,h);stuAdd({id:uid(),type:'paper',x:c.x,y:c.y,w,h,pat:'grid',sc:40,axes:'xy',org:q.dataset.gq,ang:30,step:1,cal:true,num:true,lab:true,edge:false,fill:'#ffffff'});P.remove();STU.tool='pen';stuTools();toast('Graph paper added — draw your graph on it')});return}
+ if(a==='tbled'){const o=stuSelObj();if(o&&o.type==='table')ckStuTable(o)}},true);
+/* graph paper always sits underneath everything else, on every screen */
+function ckPaperBack(s1,id){if(!s1)return;const i=s1.objs.findIndex(o=>o.id===id);if(i<1||s1.objs[i].type!=='paper')return;const o=s1.objs.splice(i,1)[0];let j=0;while(j<s1.objs.length&&s1.objs[j].type==='paper')j++;s1.objs.splice(j,0,o);if(s1===sh())renderObjs()}
+(function(){const base=onCollab;onCollab=function(x,d){const r=base.apply(this,arguments);try{if(d&&d.t==='oadd'&&d.o&&d.o.type==='paper')ckPaperBack(S.sheets.find(q=>q.id===d.sh),String(d.o.id).replace(/[^a-z0-9]/gi,'').slice(0,20))}catch(e){}return r}})();
+(function(){const base=onCollabStu;onCollabStu=function(d){const r=base.apply(this,arguments);try{if(d&&d.t==='oadd'&&d.o&&d.o.type==='paper')ckPaperBack(S.sheets.find(q=>q.id===d.sh),String(d.o.id).replace(/[^a-z0-9]/gi,'').slice(0,20))}catch(e){}return r}})();
+(function(){const base=stuAdd;stuAdd=function(o){const r=base.apply(this,arguments);try{if(o&&o.type==='paper')ckPaperBack(sh(),o.id)}catch(e){}return r}})();
+/* student: type in a table */
+function ckStuTable(o){let M=$('#ckStT');M&&M.remove();M=document.createElement('div');M.id='ckStT';M.className='mdl open';M.setAttribute('role','dialog');M.setAttribute('aria-label','Table');
+ M.innerHTML=`<div class="mcard ckstc"><div class="mh"><div><h2>Type in your table</h2><small>Tap a cell and type. Formulas like =SUM(A2:A4) work too.</small></div></div><div class="mb"><div class="ckstg" style="grid-template-columns:repeat(${o.cols},minmax(70px,1fr))">${o.cells.map((row,r)=>row.map((v,c)=>`<input data-r="${r}" data-c="${c}" value="${esc(v)}" maxlength="200" class="${o.hdr!==false&&r===0?'hd':''}">`).join('')).join('')}</div></div><div class="mf"><span style="flex:1"></span><button type="button" class="btn acc" data-tt="ok">Done</button></div></div>`;
+ document.body.appendChild(M);setTimeout(()=>{const i=M.querySelector('input');i&&i.focus()},60);
+ M.querySelector('[data-tt="ok"]').onclick=()=>{M.querySelectorAll('input[data-r]').forEach(i=>{o.cells[+i.dataset.r][+i.dataset.c]=i.value});try{stuOutDel(o.id);stuOutAdd(o)}catch(x){}renderObjs();M.remove();toast('Table saved')}}
+/* student: draw a shape by dragging */
+var CKSD=null;
+$('#board').addEventListener('pointerdown',e=>{if(!document.body.classList.contains('student')||!STU.collab||STU.tool!=='shape'||!e.target.closest('#ink')||e.button>0)return;e.preventDefault();e.stopImmediatePropagation();const p=pt(e);CKSD={x0:p.x,y0:p.y,k:STU.shape||'rect',id:uid()};try{$('#ink').setPointerCapture(e.pointerId)}catch(x){}},true);
+function ckShpObj(D,p){const c=STU.col||'#1f2a44',sw=STU.sw||4;if(D.k==='line'||D.k==='arrow')return{id:D.id,type:D.k,pts:[r1(D.x0),r1(D.y0),r1(p.x),r1(p.y)],color:c,sw};let x=Math.min(D.x0,p.x),y=Math.min(D.y0,p.y),w=Math.abs(p.x-D.x0),h=Math.abs(p.y-D.y0);const o={id:D.id,type:D.k,x:r1(x),y:r1(y),w:r1(Math.max(4,w)),h:r1(Math.max(4,h)),color:c,sw};if(STU.shpFill)o.fill=c;return o}
+addEventListener('pointermove',e=>{const D=CKSD;if(!D)return;const p=pt(e);D.p=p;const g=$('#live');if(g)try{g.innerHTML=objSvg(ckShpObj(D,p))}catch(x){}},true);
+addEventListener('pointerup',e=>{const D=CKSD;if(!D)return;CKSD=null;const g=$('#live');if(g)g.innerHTML='';const p=D.p||pt(e);if(Math.hypot(p.x-D.x0,p.y-D.y0)<6)return;stuAdd(ckShpObj(D,p))},true);
+/* Teacher's Pal ⇄ scanner */
+(function(){const base=onStu;onStu=function(c,d){if(d&&d.t==='palscanreq'){try{const x=LIVE.st.get(String(d.sid||''));if(!x||x.conn!==c||!x.pen)return;if(!LIVE.scanKey)LIVE.scanKey=Array.from({length:8},()=>CODECH[Math.floor(Math.random()*CODECH.length)]).join('');try{ensureCards();commit()}catch(e){}sendTo(x,{t:'palscan',url:scanLink()})}catch(e){}return}return base.apply(this,arguments)}})();
+function ckPalBtn(){if(!document.body.classList.contains('penmode')||window.__SCANNER)return;const bar=$('#stuBar');if(!bar||$('#ckPalScan'))return;const b=document.createElement('button');b.type='button';b.id='ckPalScan';b.title='Scan students’ answer cards with this phone';b.innerHTML='<i class=ic-camera></i> <span>Scan cards</span>';
+ b.onclick=()=>{try{sendT({t:'palscanreq'});toast('Opening the scanner…')}catch(e){toast('Connect to your board first')}};bar.appendChild(b)}
+setInterval(()=>{try{ckPalBtn()}catch(e){}},1500);
+(function(){const base=stuPQ;stuPQ=function(d){if(d&&d.t==='palscan'){if(STU.penKey&&typeof d.url==='string'&&/^https?:\/\//.test(d.url)){try{sendT({t:'palbye'})}catch(e){}location.href=d.url+'&pal='+encodeURIComponent(location.href)}return true}return base.apply(this,arguments)}})();
+/* scanner opened from the Pal: a way back */
+(function(){if(!window.__SCANNER)return;const m=/[?&]pal=([^&]+)/.exec(location.search);if(!m)return;let u='';try{u=decodeURIComponent(m[1])}catch(e){return}if(!/^https?:\/\//.test(u)||new URL(u).origin!==location.origin)return;
+ const add=()=>{const A=$('#scanApp');if(!A||$('#ckPalBack'))return;const b=document.createElement('button');b.type='button';b.id='ckPalBack';b.innerHTML='<i class=ic-back></i> Teacher’s Pal';b.title='Back to Teacher’s Pal';b.onclick=()=>{try{const v=$('#scVid');v&&v.srcObject&&v.srcObject.getTracks().forEach(t=>t.stop())}catch(e){}location.href=u};A.appendChild(b)};setTimeout(add,300);setInterval(add,2000)})();
+/* a video question the student already answered (same question, sent again) */
+function ckPqPrevAns(d){try{if(!d.vq||!d.q||!d.q.id)return null;for(const k in STU.pq){const p=STU.pq[k];if(k!==d.id&&p&&p.q&&p.q.id===d.q.id&&p.a!=null)return p.a}}catch(e){}return null}
+/* card scanner: sharper reading — six threshold settings in turn (tested on dim, dark and blurry pictures), smaller cards accepted */
+var CKSCV=[[2,7],[1,5],[3,9],[2,4],[3,5],[4,12]];
+function ckScDetect(self,image){CV.grayscale(image,self.grey);SC.vi=((SC.vi||0)+1)%CKSCV.length;const v=CKSCV[SC.vi];CV.adaptiveThreshold(self.grey,self.thres,v[0],v[1]);self.contours=CV.findContours(self.thres,self.binary);let c=self.findCandidates(self.contours,image.width*0.0042,0.05,6);c=self.clockwiseCorners(c);c=self.notTooNear(c,5);const ms=self.findMarkers(self.grey,c,49),now=performance.now(),R=SC.rec||(SC.rec={}),lim=image.width*0.016;
+ return ms.filter(m=>{const xs=m.corners.map(p=>p.x),ys=m.corners.map(p=>p.y),sz=Math.max(Math.max(...xs)-Math.min(...xs),Math.max(...ys)-Math.min(...ys)),seen=R[m.id]&&now-R[m.id]<1500;R[m.id]=now;return sz>=lim||seen})}
+function ckScTorch(tr){let caps={};try{caps=tr.getCapabilities?tr.getCapabilities():{}}catch(e){}if(!caps.torch)return;const box=$('#scanApp .sccam');if(!box||$('#ckTorch'))return;const b=document.createElement('button');b.type='button';b.id='ckTorch';b.title='Light — for a dark room';b.innerHTML='<i class=ic-sun></i> Light';let on=false;
+ b.onclick=async()=>{on=!on;try{await tr.applyConstraints({advanced:[{torch:on}]});b.classList.toggle('on',on)}catch(e){on=false;toast('The light can’t be turned on here')}};box.appendChild(b)}
+/* ===== voice + picture messages ===== */
+var CKVT=null,CKVR={rec:null,chunks:[],t0:0,timer:null,url:null,pic:null};
+(function(){const base=coStuPop;coStuPop=function(anchor,name){CKVT={names:[name],label:'just for you',who:String(name).split(' ')[0]};return base.apply(this,arguments)}})();
+(function(){const base=coMsgPop;coMsgPop=function(anchor,gid){const g=(S.groups||[]).find(x=>x.id===gid);CKVT=gid==='all'?{names:(S.groups||[]).flatMap(x=>x.m||[]),label:'your group',who:'all groups'}:{names:g?(g.m||[]).slice():[],label:'your group',who:g?g.n:'the group'};return base.apply(this,arguments)}})();
+window.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#lvMsgAll');if(b)CKVT={all:true,label:'everyone',who:'everyone'}},true);
+function ckVMTargets(T){try{if(T.all)return inClass().filter(x=>!x.pen);const out=[];for(const n of T.names||[]){const x=coLive(n);if(x)out.push(x)}return out}catch(e){return[]}}
+(function(){const base=coPop;coPop=function(anchor,html){const P=base.apply(this,arguments);try{if(CKVT&&/id="cMsgIn"/.test(html)&&!document.body.classList.contains('student')){const T=CKVT;CKVT=null;ckVMRow(P,T)}}catch(e){}return P}})();
+function ckPopFit(P){try{requestAnimationFrame(()=>{const r=P.getBoundingClientRect();if(r.bottom>innerHeight-8)P.style.top=Math.max(8,innerHeight-r.height-8)+'px'})}catch(e){}}
+function ckVMRow(P,T){new MutationObserver(()=>ckPopFit(P)).observe(P,{childList:true,subtree:true});const row=P.querySelector('#cMsgIn');if(!row)return;const host=row.closest('.row');const D=document.createElement('div');D.className='ckvm';
+ D.innerHTML=`<div class="ckvmb"><button type="button" class="cbtn" data-vm="rec"><i class=ic-mic></i> Record voice</button><label class="cbtn" data-vm="picl"><i class=ic-image></i> Send a picture<input type="file" accept="image/*" hidden data-vm="pic"></label></div><div class="ckvmp" hidden></div>`;host.after(D);
+ const Pv=D.querySelector('.ckvmp'),send=(m,what)=>{const L=ckVMTargets(T);if(!L.length){toast('No one is connected to receive it');return}for(const x of L)sendTo(x,{...m,g:T.label});toast(`${what} sent to ${T.who} (${L.length})`);try{sfx('msg')}catch(e){}P.remove()};
+ const stopRec=()=>{try{CKVR.rec&&CKVR.rec.state!=='inactive'&&CKVR.rec.stop()}catch(e){}clearInterval(CKVR.timer)};
+ D.addEventListener('click',async e=>{const b=e.target.closest('[data-vm]');if(!b||b.tagName==='INPUT')return;const a=b.dataset.vm;
+  if(a==='rec'){if(!navigator.mediaDevices||!window.MediaRecorder){toast('Recording isn’t available in this browser');return}let st;try{st=await navigator.mediaDevices.getUserMedia({audio:true})}catch(x){toast('Microphone blocked — allow it in the browser settings');return}
+   CKVR.chunks=[];const mt=['audio/webm;codecs=opus','audio/webm','audio/mp4','audio/ogg'].find(t=>MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(t))||'';const R=new MediaRecorder(st,mt?{mimeType:mt,audioBitsPerSecond:24000}:{audioBitsPerSecond:24000});CKVR.rec=R;
+   R.ondataavailable=ev=>{if(ev.data&&ev.data.size)CKVR.chunks.push(ev.data)};R.onstop=()=>{st.getTracks().forEach(t=>t.stop());const blob=new Blob(CKVR.chunks,{type:R.mimeType||'audio/webm'});if(blob.size<800){Pv.hidden=true;toast('Too short — try again');return}const fr=new FileReader();fr.onload=()=>{CKVR.url=fr.result;Pv.hidden=false;Pv.innerHTML=`<audio controls src="${CKVR.url}"></audio><div class="row"><button type="button" class="cbtn" data-vm="drop">Discard</button><button type="button" class="cbtn acc" data-vm="sendv" style="flex:1"><i class=ic-mic></i> Send voice message</button></div>`};fr.readAsDataURL(blob)};
+   R.start(250);CKVR.t0=Date.now();Pv.hidden=false;Pv.innerHTML=`<div class="ckvrec"><i></i><b>0:00</b><span>Recording… (up to 1 minute)</span><button type="button" class="cbtn acc" data-vm="stop">Stop</button></div>`;
+   CKVR.timer=setInterval(()=>{const s=Math.floor((Date.now()-CKVR.t0)/1000),B=Pv.querySelector('.ckvrec b');if(B)B.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');if(s>=60)stopRec()},250);return}
+  if(a==='stop'){stopRec();return}if(a==='drop'){CKVR.url=null;CKVR.pic=null;Pv.hidden=true;Pv.innerHTML='';return}
+  if(a==='sendv'&&CKVR.url){if(CKVR.url.length>1400000){toast('That recording is too long');return}send({t:'vmsg',kind:'voice',src:CKVR.url},'Voice message');CKVR.url=null;return}
+  if(a==='sendp'&&CKVR.pic){const cap=(Pv.querySelector('input.ckvmc')||{}).value||'';send({t:'vmsg',kind:'pic',src:CKVR.pic,text:cap.trim().slice(0,160)},'Picture');CKVR.pic=null}});
+ D.addEventListener('change',async e=>{if(e.target.dataset.vm!=='pic')return;const f=e.target.files&&e.target.files[0];if(!f)return;const u=await imgShrink(f,1280,.75);if(!u||u.length>1200000){toast('That picture is too big');return}CKVR.pic=u;Pv.hidden=false;Pv.innerHTML=`<img src="${u}" alt="Picture to send"><input class="inp ckvmc" maxlength="160" placeholder="Add a caption (optional)"><div class="row"><button type="button" class="cbtn" data-vm="drop">Discard</button><button type="button" class="cbtn acc" data-vm="sendp" style="flex:1"><i class=ic-image></i> Send picture</button></div>`});
+ new MutationObserver((m,o)=>{if(!P.isConnected){stopRec();o.disconnect()}}).observe(document.body,{childList:true})}
+/* student */
+function ckVMIn(d){if(typeof d.src!=='string'||!/^data:(audio|image)\//.test(d.src))return;let W=$('#ckVMW');if(!W){W=document.createElement('div');W.id='ckVMW';document.body.appendChild(W)}
+ const C=document.createElement('div');C.className='ckvmc';const g=d.g==='everyone'?'to everyone':d.g==='your group'?'to your group':'just for you';
+ C.innerHTML=`<div class="ckvmh">${d.kind==='voice'?'<i class=ic-mic></i> Voice message':'<i class=ic-image></i> Picture'} from your teacher <small>${esc(g)}</small><button type="button" aria-label="Close" title="Close"><i class=ic-x></i></button></div>${d.kind==='voice'?`<audio controls src="${d.src}"></audio>`:`<img src="${d.src}" alt="Picture from your teacher" title="Tap to see it bigger">${d.text?`<p>${esc(d.text)}</p>`:''}`}`;
+ W.prepend(C);while(W.children.length>3)W.lastChild.remove();C.querySelector('.ckvmh button').onclick=()=>{try{const a=C.querySelector('audio');a&&a.pause()}catch(e){}C.remove()};
+ const im=C.querySelector('img');if(im)im.onclick=()=>{let Z=$('#ckPqZoom');if(!Z){Z=document.createElement('div');Z.id='ckPqZoom';Z.addEventListener('click',()=>Z.classList.remove('open'));document.body.appendChild(Z)}Z.innerHTML=`<img src="${d.src}" alt="">`;Z.classList.add('open')};
+ const au=C.querySelector('audio');if(au){au.play().catch(()=>{})}try{navigator.vibrate&&navigator.vibrate([150,80,150])}catch(e){}try{sfx('msg')}catch(e){}}
+(function(){const base=stuPQ;stuPQ=function(d){if(d&&d.t==='vmsg'){ckVMIn(d);return true}return base.apply(this,arguments)}})();
 /* QR code for the live panel, made once per class code */
 document.addEventListener('click',e=>{if(e.target.closest('#jQRsw')){try{store.set('iconek-qrplain',ckQRplain()?'0':'1')}catch(x){}const b=document.getElementById('jQRsw');if(b)b.textContent=ckQRplain()?'Conek QR code':'Plain QR code';try{$('#jQR').innerHTML=ckQRhtml(liveLink());renderLive()}catch(x){}return}if(e.target.closest('[data-ckjclose]')){const o=document.getElementById('ovJoin');if(o)o.classList.remove('open')}});
 var CKQR={code:'',svg:'',plain:null};function ckQR(){if(CKQR.code===LIVE.code&&CKQR.svg&&CKQR.plain===ckQRplain())return CKQR.svg;CKQR.plain=ckQRplain();const code=LIVE.code;setTimeout(async()=>{try{await loadScript(QRJS);CKQR={code,svg:ckQRhtml(liveLink())};const E=document.getElementById('lvQR');if(E&&LIVE.code===code)E.innerHTML=CKQR.svg}catch(e){}},0);return ''}
@@ -6967,7 +7136,7 @@ document.addEventListener('keydown',e=>{if(!isStu()||!STU.sel||e.target.closest&
 
 /* ================= ASK A QUESTION — the teacher sends a question (with a picture if wanted) to one student or everyone ================= */
 LIVE.pq=[];LIVE.pqa={};
-function pqSend(p,x){const q={id:p.q.id,type:p.q.type,prompt:p.q.prompt,opts:p.q.opts,multi:p.q.multi,why:p.q.why?1:0,req:p.q.req?1:0};sendTo(x,{t:'pq',id:p.id,q,img:p.img||null,n:LIVE.pq.indexOf(p)+1,vq:p.vq?1:0})}
+function pqSend(p,x){const q={id:p.q.id,type:p.q.type,prompt:p.q.prompt,opts:p.q.opts,multi:p.q.multi,why:p.q.why?1:0,req:p.q.req?1:0};const r=(LIVE.pqa[p.id]||{})[x.sid];sendTo(x,{t:'pq',id:p.id,q,img:p.img||null,n:LIVE.pq.indexOf(p)+1,vq:p.vq?1:0,...(r?{done:1,a:r.a}:{})})}
 function pqTargets(p){return wkStudents().filter(x=>p.to==='all'||p.to.includes(x.sid))}
 function pqOpen(pre){let O=$('#ovPQ');if(!O){O=document.createElement('div');O.id='ovPQ';O.className='mdl';O.setAttribute('role','dialog');O.setAttribute('aria-label','Ask a question');document.body.appendChild(O)}
  const st=wkStudents();const D={to:pre?[pre]:'all',type:'mc',prompt:'',opts:['',''],ok:[false,false],img:null,acc:'',ans:undefined,req:!!store.get('iconek-pqreq')};
@@ -7008,7 +7177,7 @@ function pqRes(id){if(id)WK.pqView=id;const p=LIVE.pq.find(z=>z.id===WK.pqView);
 /* student side */
 STU.pq={};
 function stuPQ(d){if(d.t==='pqdel'){delete STU.pq[d.id];const M=$('#sPQ');if(M&&M.dataset.id===d.id)M.remove();pqChip();return true}if(d.t==='pqclose'){const p=STU.pq[d.id];if(p){p.closed=true;const M=$('#sPQ');if(M&&M.dataset.id===d.id)M.remove();pqChip()}return true}
- if(d.t!=='pq'||!d.q)return false;const old=STU.pq[d.id];STU.pq[d.id]={q:d.q,img:okImg(d.img)?d.img:null,n:+d.n||1,a:old?old.a:undefined,closed:false,vq:!!d.vq};try{vHoldCheck()}catch(e){}pqShow(d.id);try{navigator.vibrate&&navigator.vibrate([150,80,150])}catch(e){}sfx('msg');return true}
+ if(d.t!=='pq'||!d.q)return false;const old=STU.pq[d.id];const prevA=old&&old.a!=null?old.a:d.done&&d.a!=null?d.a:ckPqPrevAns(d);STU.pq[d.id]={q:d.q,img:okImg(d.img)?d.img:null,n:+d.n||1,a:prevA!=null?prevA:undefined,closed:false,vq:!!d.vq,fb:old&&old.fb};try{vHoldCheck()}catch(e){}if(prevA!=null){if(!d.done&&!(old&&old.a!=null)){try{sendT({t:'pqa',id:d.id,a:prevA})}catch(e){}}const M=$('#sPQ');if(M&&M.dataset.id===d.id&&!M.querySelector('textarea:focus,input:focus'))M.remove();pqChip();try{setTimeout(vHoldCheck,300)}catch(e){}return true}pqShow(d.id);try{navigator.vibrate&&navigator.vibrate([150,80,150])}catch(e){}sfx('msg');return true}
 function pqShow(id){const p=STU.pq[id];if(!p||p.closed)return;let M=$('#sPQ');M&&M.remove();M=document.createElement('div');M.id='sPQ';M.dataset.id=id;M.setAttribute('role','dialog');M.setAttribute('aria-label','Question from your teacher');const q=p.q,a=p.a;
  M.innerHTML=`<div class="spc"><button type="button" class="sxx" aria-label="Close" title="Close"><i class=ic-x></i></button><div class="srh"><i class=ic-question></i> Question from your teacher${p.a!=null?' · <span class="pqd">answered — you can change it</span>':''}</div>${p.img?`<img class="spimg" src="${p.img}" alt="Picture for the question">`:''}${q.prompt?`<div class="srq">${esc(q.prompt)}</div>`:''}
  ${q.type==='tf'?`<div class="mqbtn">${[['1','True'],['0','False']].map(([v,l])=>`<button type="button" data-pv="${v}" class="${a===(v==='1')?'on':''}">${l}</button>`).join('')}</div>`:q.type==='mc'?`<div class="mqbtn col">${(q.opts||[]).map((o,j)=>`<button type="button" data-pv="${j}" class="${Array.isArray(a)&&a.includes(j)?'on':''}"><b>${String.fromCharCode(65+j)}</b> ${esc(o)}</button>`).join('')}${q.multi?'<small>Choose all that are right, then press Send.</small><button type="button" class="sgo" data-pv="__send">Send</button>':''}</div>`:q.type==='photo'?ckPicUI(okImg(a)?a:''):`<div class="mqtx">${q.type==='open'?`<textarea rows="3" maxlength="500" placeholder="Your answer">${esc(a||'')}</textarea>`:`<input maxlength="300" placeholder="Your answer" value="${esc(a||'')}">`}<button type="button" class="sgo" data-pv="__txt">Send</button></div>`}
