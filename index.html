@@ -5184,7 +5184,7 @@ async function netTest(){const O=$('#netRes');if(!O)return;const rows=[];const p
 document.addEventListener('click',e=>{if(e.target.id==='netTest')netTest()});
 document.addEventListener('change',e=>{if(e.target.closest&&e.target.closest('#netBox'))netSave()});
 /* ---------- version + problem report ---------- */
-const APPVER='Conek 2026.12.11 · build 136';
+const APPVER='Conek 2026.12.11 · build 137';
 function problemReport(){const where=window.claude&&window.claude.use&&!window.OFFLINE?'inside Claude':location.protocol==='file:'?'offline file':'web version';
  return[APPVER+' — problem report',new Date().toString(),'Opened: '+where+' · '+location.origin,'Browser: '+navigator.userAgent,'Screen: '+innerWidth+'×'+innerHeight+' @'+devicePixelRatio,'Online: '+navigator.onLine,
   'Live class: '+(LIVE.on?'on, '+LIVE.st.size+' students'+(LIVE.relay&&LIVE.relay.ok?', relay ready':''):'off'),'Slides: '+S.sheets.length+' · current '+(S.cur+1),'Recent errors:',...(window.__errs.length?window.__errs:['(none)'])].join('\n')}
@@ -6041,6 +6041,14 @@ function ckVMIn(d){if(typeof d.src!=='string'||!/^data:(audio|image)\//.test(d.s
  const im=C.querySelector('img');if(im)im.onclick=()=>{let Z=$('#ckPqZoom');if(!Z){Z=document.createElement('div');Z.id='ckPqZoom';Z.addEventListener('click',()=>Z.classList.remove('open'));document.body.appendChild(Z)}Z.innerHTML=`<img src="${d.src}" alt="">`;Z.classList.add('open')};
  const au=C.querySelector('audio');if(au){au.play().catch(()=>{})}try{navigator.vibrate&&navigator.vibrate([150,80,150])}catch(e){}try{sfx('msg')}catch(e){}}
 (function(){const base=stuPQ;stuPQ=function(d){if(d&&d.t==='vmsg'){ckVMIn(d);return true}return base.apply(this,arguments)}})();
+/* scores: never blank */
+function ckScoreFix(){if(!S||typeof S!=='object')return;let ch=false;if(!Array.isArray(S.groups)){S.groups=[];ch=true}
+ S.groups=S.groups.filter(g=>g&&typeof g==='object');if(!S.groups.length){for(let i=0;i<4;i++)S.groups.push({id:uid(),n:'Team '+(i+1),c:GCOL[i%GCOL.length],s:0,m:[]});ch=true}
+ S.groups.forEach((g,i)=>{if(!g.id){g.id=uid();ch=true}if(typeof g.n!=='string'||!g.n){g.n='Team '+(i+1);ch=true}if(typeof g.c!=='string'||!g.c){g.c=GCOL[i%GCOL.length];ch=true}if(typeof g.s!=='number'||!isFinite(g.s)){g.s=+g.s||0;ch=true}if(!Array.isArray(g.m)){g.m=[];ch=true}});
+ if(!S.points||typeof S.points!=='object'){S.points={};ch=true}if(!Array.isArray(S.students)){S.students=[];ch=true}S.students=S.students.filter(n=>typeof n==='string');
+ if(ch)try{commit()}catch(e){}}
+(function(){const base=renderScore;renderScore=function(){try{ckScoreFix();return base.apply(this,arguments)}catch(e){try{console.warn(e)}catch(x){}const B=$('#scoreBody');if(B)B.innerHTML=`<div class="empty" style="padding:14px 6px">Scores couldn’t load for this lesson.<br><button class="btn" data-ckscfix="1" style="margin-top:8px">Start fresh scores</button></div>`}}})();
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-ckscfix]');if(!b)return;e.stopPropagation();S.groups=[];S.points={};ckScoreFix();renderScore();toast('Scores reset — four teams ready')},true);
 /* QR code for the live panel, made once per class code */
 document.addEventListener('click',e=>{if(e.target.closest('#jQRsw')){try{store.set('iconek-qrplain',ckQRplain()?'0':'1')}catch(x){}const b=document.getElementById('jQRsw');if(b)b.textContent=ckQRplain()?'Conek QR code':'Plain QR code';try{$('#jQR').innerHTML=ckQRhtml(liveLink());renderLive()}catch(x){}return}if(e.target.closest('[data-ckjclose]')){const o=document.getElementById('ovJoin');if(o)o.classList.remove('open')}});
 var CKQR={code:'',svg:'',plain:null};function ckQR(){if(CKQR.code===LIVE.code&&CKQR.svg&&CKQR.plain===ckQRplain())return CKQR.svg;CKQR.plain=ckQRplain();const code=LIVE.code;setTimeout(async()=>{try{await loadScript(QRJS);CKQR={code,svg:ckQRhtml(liveLink())};const E=document.getElementById('lvQR');if(E&&LIVE.code===code)E.innerHTML=CKQR.svg}catch(e){}},0);return ''}
